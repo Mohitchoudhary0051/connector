@@ -1,6 +1,15 @@
+import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { getSupabaseConfig } from "@/lib/env";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { getSupabaseAdminConfig, getSupabaseConfig } from "@/lib/env";
+
+function safeCompare(a: string, b: string): boolean {
+  const bufA = Buffer.from(a, "utf8");
+  const bufB = Buffer.from(b, "utf8");
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
 
 export async function POST(request: Request) {
   try {
@@ -11,6 +20,16 @@ export async function POST(request: Request) {
           error:
             urlError ||
             "Supabase is not configured yet. Please check NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local.",
+        },
+        { status: 503 }
+      );
+    }
+
+    if (!getSupabaseAdminConfig().isConfigured) {
+      return NextResponse.json(
+        {
+          error:
+            "Server signup key (SUPABASE_SERVICE_ROLE_KEY) is not configured yet. Add it to .env.local so invite-only signup can be enforced safely.",
         },
         { status: 503 }
       );
@@ -51,7 +70,7 @@ export async function POST(request: Request) {
       );
     }
 
-    if (inviteCode !== expectedCode) {
+    if (!safeCompare(inviteCode, expectedCode)) {
       return NextResponse.json(
         {
           error:
@@ -61,27 +80,45 @@ export async function POST(request: Request) {
       );
     }
 
-    const supabase = await createClient();
-    const origin = new URL(request.url).origin;
-
-    const { data, error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        data: {
+    const adminSupabase = createAdminClient();
+    const { data: createdUser, error: createError } =
+      await adminSupabase.auth.admin.createUser({
+        email,
+        password,
+        email_confirm: true,
+        user_metadata: {
           full_name: fullName,
         },
-        emailRedirectTo: `${origin}/auth/callback`,
-      },
-    });
+      });
 
-    if (error) {
-      return NextResponse.json({ error: error.message }, { status: 400 });
+    if (createError || !createdUser.user) {
+      return NextResponse.json(
+        { error: createError?.message || "Could not create account." },
+        { status: 400 }
+      );
+    }
+
+    // Establish the user's SSR session cookies immediately after creating the invited user
+    const supabase = await createClient();
+    const { data: sessionData, error: signInError } =
+      await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
+
+    if (signInError) {
+      return NextResponse.json(
+        {
+          ok: true,
+          needsSignIn: true,
+        },
+        { status: 200 }
+      );
     }
 
     return NextResponse.json({
       ok: true,
-      needsEmailConfirmation: !data.session,
+      needsEmailConfirmation: !sessionData.session,
     });
   } catch {
     return NextResponse.json(
@@ -90,4 +127,3 @@ export async function POST(request: Request) {
     );
   }
 }
-

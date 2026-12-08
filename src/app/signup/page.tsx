@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ConnectorLogo } from "@/components/ConnectorLogo";
 
 export default function SignupPage() {
+  const router = useRouter();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -34,15 +36,22 @@ export default function SignupPage() {
         return;
       }
 
+      if (data.needsSignIn) {
+        router.replace("/login");
+        router.refresh();
+        return;
+      }
+
       if (data.needsEmailConfirmation) {
         setConfirmMessage(
-          "Account created! Check your inbox for a confirmation link from Supabase, then sign in. (Owner tip: you can turn off 'Confirm email' in Supabase -> Authentication -> Providers -> Email so friends enter immediately.)"
+          "Account created! Check your inbox for a confirmation link from Supabase, then sign in."
         );
         setLoading(false);
         return;
       }
 
-      window.location.assign("/onboarding");
+      router.replace("/onboarding");
+      router.refresh();
     } catch {
       setError("Network error while signing up. Please try again.");
       setLoading(false);
@@ -79,7 +88,12 @@ export default function SignupPage() {
             </Link>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+          <form
+            method="post"
+            autoComplete="on"
+            onSubmit={handleSubmit}
+            className="mt-6 space-y-4"
+          >
             <div>
               <label
                 htmlFor="inviteCode"
@@ -89,11 +103,13 @@ export default function SignupPage() {
               </label>
               <input
                 id="inviteCode"
+                name="inviteCode"
                 type="text"
                 required
+                autoComplete="off"
                 value={inviteCode}
                 onChange={(e) => setInviteCode(e.target.value)}
-                placeholder="e.g. CAMPUS2026"
+                placeholder="Enter your campus invite code"
                 className="w-full rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] px-3.5 py-2.5 text-sm font-mono tracking-wide text-[#1F2421] placeholder:text-[#8A918C] focus:border-[#3B6E57] focus:bg-white focus:outline-none"
               />
             </div>
@@ -107,6 +123,7 @@ export default function SignupPage() {
               </label>
               <input
                 id="fullName"
+                name="name"
                 type="text"
                 required
                 autoComplete="name"
@@ -126,9 +143,11 @@ export default function SignupPage() {
               </label>
               <input
                 id="email"
+                name="email"
                 type="email"
                 required
-                autoComplete="email"
+                autoComplete="username"
+                inputMode="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="ananya@college.edu"
@@ -145,6 +164,7 @@ export default function SignupPage() {
               </label>
               <input
                 id="password"
+                name="password"
                 type="password"
                 required
                 minLength={6}

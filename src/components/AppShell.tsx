@@ -14,6 +14,7 @@ import { ConnectorLogo } from "@/components/ConnectorLogo";
 import { Avatar } from "@/components/Avatar";
 import { SignOutButton } from "@/components/SignOutButton";
 import { InstallBanner } from "@/components/pwa/InstallBanner";
+import { SessionKeepAlive } from "@/components/SessionKeepAlive";
 import type { Profile } from "@/types/database";
 
 interface AppShellProps {
@@ -41,6 +42,7 @@ export function AppShell({
 
   return (
     <div className="min-h-screen bg-[#FAF7F2] text-[#1F2421] flex">
+      <SessionKeepAlive />
       {/* Desktop Left Sidebar */}
       <aside className="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 border-r border-[#E5DDD0] bg-[#F6F1E8]">
         <div className="flex items-center gap-2.5 px-5 py-5 border-b border-[#E5DDD0]">
@@ -64,6 +66,7 @@ export function AppShell({
               <Link
                 key={item.href}
                 href={item.href}
+                prefetch={false}
                 className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                   active
                     ? "bg-[#3B6E57] text-white"
@@ -91,6 +94,7 @@ export function AppShell({
 
           <Link
             href="/domains"
+            prefetch={false}
             className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
               isActive("/domains")
                 ? "bg-[#3B6E57] text-white"
@@ -104,6 +108,7 @@ export function AppShell({
           {profile.role === "admin" && (
             <Link
               href="/admin"
+              prefetch={false}
               className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                 isActive("/admin")
                   ? "bg-[#3B6E57] text-white"
@@ -175,7 +180,7 @@ export function AppShell({
           </div>
         </header>
 
-        <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6 pb-24 md:pb-8 max-w-6xl w-full mx-auto">
+        <main className={`flex-1 w-full mx-auto pb-24 md:pb-8 ${isActive("/chats") ? "max-w-none px-3 sm:px-4 py-3" : "max-w-6xl px-4 sm:px-6 lg:px-8 py-6"}`}>
           <div className="md:hidden mb-4">
             <InstallBanner />
           </div>
@@ -196,6 +201,7 @@ export function AppShell({
               <Link
                 key={item.href}
                 href={item.href}
+                prefetch={false}
                 className={`relative flex min-h-[56px] flex-col items-center justify-center gap-1 py-2 text-[11px] font-medium transition-colors ${
                   active ? "text-[#3B6E57]" : "text-[#5C645E]"
                 }`}

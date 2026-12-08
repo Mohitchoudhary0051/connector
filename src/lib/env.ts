@@ -37,3 +37,18 @@ export function getSupabaseConfig() {
     isConfigured: isValidUrl && isValidKey,
   };
 }
+
+export function getSupabaseAdminConfig() {
+  const { url, isConfigured: baseConfigured, urlError } = getSupabaseConfig();
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() ?? "";
+  const isValidServiceKey =
+    serviceRoleKey.length > 20 &&
+    !serviceRoleKey.includes("your-supabase-service-role");
+
+  return {
+    url,
+    serviceRoleKey,
+    urlError,
+    isConfigured: baseConfigured && isValidServiceKey,
+  };
+}
