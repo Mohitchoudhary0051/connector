@@ -108,8 +108,8 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#FAF7F2] px-4 py-10 flex items-center justify-center">
-      <div className="w-full max-w-md rounded-2xl border border-[#E5DDD0] bg-white p-7 sm:p-8">
+    <main className="min-h-screen bg-[#FBFCF7] px-4 py-10 flex items-center justify-center">
+      <div className="w-full max-w-md rounded-2xl border border-[#E3EBDD] bg-white p-7 sm:p-8">
         <Link href="/" className="inline-flex items-center gap-2.5 mb-6">
           <ConnectorLogo size={32} />
           <span className="font-serif text-xl font-semibold text-[#1F2421]">
@@ -147,7 +147,7 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="aarav@college.edu"
-              className="w-full rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] px-3.5 py-2.5 text-sm text-[#1F2421] placeholder:text-[#8A918C] focus:border-[#3B6E57] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] px-3.5 py-2.5 text-sm text-[#1F2421] placeholder:text-[#8A918C] focus:border-[#A9DAB6] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -167,7 +167,7 @@ export default function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] px-3.5 py-2.5 text-sm text-[#1F2421] placeholder:text-[#8A918C] focus:border-[#3B6E57] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] px-3.5 py-2.5 text-sm text-[#1F2421] placeholder:text-[#8A918C] focus:border-[#A9DAB6] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -180,7 +180,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-xl bg-[#3B6E57] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#2E5744] disabled:opacity-60 transition-colors cursor-pointer"
+            className="w-full rounded-xl bg-[#DDF3E3] px-4 py-2.5 text-sm font-medium text-[#285C3D] hover:bg-[#B9E2C3] disabled:opacity-60 transition-colors cursor-pointer"
           >
             {loading ? "Signing in..." : "Sign in"}
           </button>
@@ -190,7 +190,7 @@ export default function LoginPage() {
           New here?{" "}
           <Link
             href="/signup"
-            className="font-medium text-[#3B6E57] hover:underline"
+            className="font-medium text-[#477D5A] hover:underline"
           >
             Join with invite code
           </Link>

@@ -324,7 +324,7 @@ export function MaterialsLibrary({
       case "image":
         return <ImageIcon className="h-4 w-4 text-[#2D6F74]" />;
       case "link":
-        return <Link2 className="h-4 w-4 text-[#3B6E57]" />;
+        return <Link2 className="h-4 w-4 text-[#477D5A]" />;
       case "note":
         return <StickyNote className="h-4 w-4 text-[#8B6F47]" />;
     }
@@ -354,7 +354,7 @@ export function MaterialsLibrary({
             if (selectedDomainId) setUploadDomainId(selectedDomainId);
             setShowUpload(true);
           }}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#3B6E57] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#2E5744] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#DDF3E3] px-4 py-2.5 text-sm font-medium text-[#285C3D] hover:bg-[#B9E2C3] transition-colors cursor-pointer"
         >
           <Plus className="h-4 w-4" />
           Share material
@@ -362,7 +362,7 @@ export function MaterialsLibrary({
       </div>
 
       {/* Filter Toolbar */}
-      <div className="rounded-2xl border border-[#E5DDD0] bg-white p-4 space-y-3">
+      <div className="rounded-2xl border border-[#E3EBDD] bg-white p-4 space-y-3">
         <div className="grid gap-3 md:grid-cols-12">
           <div className="relative md:col-span-5">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A918C]" />
@@ -371,7 +371,7 @@ export function MaterialsLibrary({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search titles, topics, notes, or uploader..."
-              className="w-full rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] pl-10 pr-3.5 py-2.5 text-sm text-[#1F2421] placeholder:text-[#8A918C] focus:border-[#3B6E57] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] pl-10 pr-3.5 py-2.5 text-sm text-[#1F2421] placeholder:text-[#8A918C] focus:border-[#A9DAB6] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -383,7 +383,7 @@ export function MaterialsLibrary({
                 setSelectedDomainId(e.target.value);
                 setSelectedTag("");
               }}
-              className="w-full rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] px-3 py-2.5 text-sm text-[#1F2421] focus:border-[#3B6E57] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] px-3 py-2.5 text-sm text-[#1F2421] focus:border-[#A9DAB6] focus:bg-white focus:outline-none"
             >
               <option value="">All domains</option>
               {sortedDomains.map((d) => (
@@ -400,8 +400,8 @@ export function MaterialsLibrary({
               onClick={() => setOnlyBookmarked((prev) => !prev)}
               className={`w-full inline-flex items-center justify-center gap-2 rounded-xl border px-3.5 py-2.5 text-sm font-medium transition-colors cursor-pointer ${
                 onlyBookmarked
-                  ? "border-[#3B6E57] bg-[#3B6E57]/12 text-[#2A5240]"
-                  : "border-[#E5DDD0] bg-[#FAF7F2] text-[#1F2421] hover:bg-[#F3EDE3]"
+                  ? "border-[#A9DAB6] bg-[#DDF3E3] text-[#355E43]"
+                  : "border-[#E3EBDD] bg-[#FBFCF7] text-[#1F2421] hover:bg-[#F3EDE3]"
               }`}
             >
               <Bookmark
@@ -422,8 +422,8 @@ export function MaterialsLibrary({
               onClick={() => setSelectedTag("")}
               className={`rounded-full px-3 py-1 text-xs font-medium cursor-pointer ${
                 selectedTag === ""
-                  ? "bg-[#1F2421] text-white"
-                  : "border border-[#E5DDD0] bg-[#FAF7F2] text-[#5C645E]"
+                  ? "bg-[#E7EDF7] text-[#355B8A]"
+                  : "border border-[#E3EBDD] bg-[#FBFCF7] text-[#5C645E]"
               }`}
             >
               All
@@ -437,8 +437,8 @@ export function MaterialsLibrary({
                 }
                 className={`rounded-full px-3 py-1 text-xs font-medium cursor-pointer ${
                   selectedTag === tag
-                    ? "bg-[#3B6E57] text-white"
-                    : "border border-[#E5DDD0] bg-[#FAF7F2] text-[#1F2421] hover:border-[#3B6E57]"
+                    ? "bg-[#DDF3E3] text-[#285C3D]"
+                    : "border border-[#E3EBDD] bg-[#FBFCF7] text-[#1F2421] hover:border-[#A9DAB6]"
                 }`}
               >
                 {tag}
@@ -450,7 +450,7 @@ export function MaterialsLibrary({
 
       {/* Materials Grid */}
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-[#E5DDD0] bg-white p-10 text-center space-y-3">
+        <div className="rounded-2xl border border-[#E3EBDD] bg-white p-10 text-center space-y-3">
           <BookOpen className="mx-auto h-8 w-8 text-[#8A918C]" />
           <h2 className="font-serif text-lg font-semibold text-[#1F2421]">
             No study materials here yet
@@ -461,14 +461,14 @@ export function MaterialsLibrary({
           <button
             type="button"
             onClick={() => setShowUpload(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#3B6E57] px-4 py-2 text-sm font-medium text-white hover:bg-[#2E5744] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#DDF3E3] px-4 py-2 text-sm font-medium text-[#285C3D] hover:bg-[#B9E2C3] cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             Upload first material
           </button>
         </div>
       ) : (
-        <div className="rounded-2xl border border-[#E5DDD0] bg-white divide-y divide-[#E5DDD0]">
+        <div className="rounded-2xl border border-[#E3EBDD] bg-white divide-y divide-[#E5DDD0]">
           {filtered.map((item) => {
             const isBookmarked = bookmarkIds.has(item.id);
             const canDelete =
@@ -478,16 +478,16 @@ export function MaterialsLibrary({
             return (
               <article
                 key={item.id}
-                className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4 hover:bg-[#FAF7F2]/60 transition-colors"
+                className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4 hover:bg-[#FBFCF7]/60 transition-colors"
               >
                 <div className="min-w-0 flex-1 space-y-2.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5DDD0] bg-[#FAF7F2] px-2.5 py-0.5 text-xs font-medium text-[#1F2421]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E3EBDD] bg-[#FBFCF7] px-2.5 py-0.5 text-xs font-medium text-[#1F2421]">
                       {renderTypeIcon(item.material_type)}
                       <span className="capitalize">{item.material_type}</span>
                     </span>
                     {item.domain && (
-                      <span className="text-xs font-medium text-[#3B6E57]">
+                      <span className="text-xs font-medium text-[#477D5A]">
                         {item.domain.name}
                       </span>
                     )}
@@ -525,7 +525,7 @@ export function MaterialsLibrary({
                           key={tag}
                           type="button"
                           onClick={() => setSelectedTag(tag)}
-                          className="rounded-md bg-[#F3EDE3] px-2.5 py-0.5 text-xs font-medium text-[#1F2421] hover:bg-[#EAE2D4] cursor-pointer"
+                          className="rounded-md bg-[#F3EDE3] px-2.5 py-0.5 text-xs font-medium text-[#1F2421] hover:bg-[#E8F1E6] cursor-pointer"
                         >
                           #{tag}
                         </button>
@@ -542,7 +542,7 @@ export function MaterialsLibrary({
                       title={isBookmarked ? "Remove bookmark" : "Bookmark"}
                       className={`rounded-lg p-2 transition-colors cursor-pointer ${
                         isBookmarked
-                          ? "text-[#3B6E57] bg-[#3B6E57]/10"
+                          ? "text-[#477D5A] bg-[#E7F5EA]"
                           : "text-[#5C645E] hover:bg-[#F3EDE3]"
                       }`}
                     >
@@ -583,7 +583,7 @@ export function MaterialsLibrary({
                         href={item.external_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#3B6E57] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#2E5744]"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#DDF3E3] px-3.5 py-2 text-xs font-medium text-[#285C3D] hover:bg-[#B9E2C3]"
                       >
                         Open link
                         <ExternalLink className="h-3.5 w-3.5" />
@@ -596,7 +596,7 @@ export function MaterialsLibrary({
                           href={buildStorageFileUrl("materials", item.file_url)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] px-3.5 py-2 text-xs font-medium text-[#1F2421] hover:bg-[#F3EDE3]"
+                          className="rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] px-3.5 py-2 text-xs font-medium text-[#1F2421] hover:bg-[#F3EDE3]"
                         >
                           View
                         </a>
@@ -607,7 +607,7 @@ export function MaterialsLibrary({
                             true
                           )}
                           download={item.file_name || "material"}
-                          className="inline-flex items-center gap-1.5 rounded-xl bg-[#3B6E57] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#2E5744]"
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-[#DDF3E3] px-3.5 py-2 text-xs font-medium text-[#285C3D] hover:bg-[#B9E2C3]"
                         >
                           <Download className="h-3.5 w-3.5" />
                           Download
@@ -624,8 +624,8 @@ export function MaterialsLibrary({
 
       {/* Upload Modal */}
       {showUpload && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1F2421]/40 px-4 py-6 overflow-y-auto">
-          <div className="w-full max-w-lg rounded-2xl border border-[#E5DDD0] bg-white p-6 space-y-5 my-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#53675A]/25 px-4 py-6 overflow-y-auto">
+          <div className="w-full max-w-lg rounded-2xl border border-[#E3EBDD] bg-white p-6 space-y-5 my-auto">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h2 className="font-serif text-xl font-semibold text-[#1F2421]">
@@ -653,7 +653,7 @@ export function MaterialsLibrary({
                   <select
                     value={uploadDomainId}
                     onChange={(e) => setUploadDomainId(e.target.value)}
-                    className="w-full rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] px-3 py-2 text-sm text-[#1F2421] focus:border-[#3B6E57] focus:bg-white focus:outline-none"
+                    className="w-full rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] px-3 py-2 text-sm text-[#1F2421] focus:border-[#A9DAB6] focus:bg-white focus:outline-none"
                   >
                     {sortedDomains.map((d) => (
                       <option key={d.id} value={d.id}>
@@ -674,7 +674,7 @@ export function MaterialsLibrary({
                       setFile(null);
                       setExternalUrl("");
                     }}
-                    className="w-full rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] px-3 py-2 text-sm text-[#1F2421] focus:border-[#3B6E57] focus:bg-white focus:outline-none"
+                    className="w-full rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] px-3 py-2 text-sm text-[#1F2421] focus:border-[#A9DAB6] focus:bg-white focus:outline-none"
                   >
                     {MATERIAL_TYPES.map((t) => (
                       <option key={t.value} value={t.value}>
@@ -696,7 +696,7 @@ export function MaterialsLibrary({
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. Digital Design Verilog Cheatsheet & PYQs"
-                  className="w-full rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] px-3.5 py-2 text-sm text-[#1F2421] focus:border-[#3B6E57] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] px-3.5 py-2 text-sm text-[#1F2421] focus:border-[#A9DAB6] focus:bg-white focus:outline-none"
                 />
               </div>
 
@@ -711,7 +711,7 @@ export function MaterialsLibrary({
                     value={externalUrl}
                     onChange={(e) => setExternalUrl(e.target.value)}
                     placeholder="https://..."
-                    className="w-full rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] px-3.5 py-2 text-sm text-[#1F2421] focus:border-[#3B6E57] focus:bg-white focus:outline-none"
+                    className="w-full rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] px-3.5 py-2 text-sm text-[#1F2421] focus:border-[#A9DAB6] focus:bg-white focus:outline-none"
                   />
                 </div>
               ) : (
@@ -729,10 +729,10 @@ export function MaterialsLibrary({
                         : "*"
                     }
                     onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-                    className="block w-full text-xs text-[#5C645E] file:mr-3 file:rounded-xl file:border file:border-[#E5DDD0] file:bg-[#FAF7F2] file:px-3 file:py-2 file:text-xs file:font-medium file:text-[#1F2421] hover:file:bg-[#F3EDE3]"
+                    className="block w-full text-xs text-[#5C645E] file:mr-3 file:rounded-xl file:border file:border-[#E3EBDD] file:bg-[#FBFCF7] file:px-3 file:py-2 file:text-xs file:font-medium file:text-[#1F2421] hover:file:bg-[#F3EDE3]"
                   />
                   {file && (
-                    <p className="mt-1 text-[11px] text-[#3B6E57]">
+                    <p className="mt-1 text-[11px] text-[#477D5A]">
                       Selected: {file.name} ({formatFileSize(file.size)})
                     </p>
                   )}
@@ -749,7 +749,7 @@ export function MaterialsLibrary({
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="What is covered, which semester/subject it helps with, or paste quick notes..."
-                  className="w-full rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] px-3.5 py-2 text-sm text-[#1F2421] focus:border-[#3B6E57] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] px-3.5 py-2 text-sm text-[#1F2421] focus:border-[#A9DAB6] focus:bg-white focus:outline-none"
                 />
               </div>
 
@@ -769,12 +769,12 @@ export function MaterialsLibrary({
                       }
                     }}
                     placeholder="Type tag & press Enter"
-                    className="flex-1 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] px-3 py-2 text-xs text-[#1F2421] focus:border-[#3B6E57] focus:bg-white focus:outline-none"
+                    className="flex-1 rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] px-3 py-2 text-xs text-[#1F2421] focus:border-[#A9DAB6] focus:bg-white focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => addTag(tagInput)}
-                    className="rounded-xl border border-[#E5DDD0] bg-white px-3 py-2 text-xs font-medium hover:bg-[#F3EDE3] cursor-pointer"
+                    className="rounded-xl border border-[#E3EBDD] bg-white px-3 py-2 text-xs font-medium hover:bg-[#F3EDE3] cursor-pointer"
                   >
                     Add
                   </button>
@@ -785,7 +785,7 @@ export function MaterialsLibrary({
                     {tags.map((t) => (
                       <span
                         key={t}
-                        className="inline-flex items-center gap-1 rounded-full bg-[#3B6E57]/12 px-2.5 py-0.5 text-xs font-medium text-[#2A5240]"
+                        className="inline-flex items-center gap-1 rounded-full bg-[#DDF3E3] px-2.5 py-0.5 text-xs font-medium text-[#355E43]"
                       >
                         #{t}
                         <button
@@ -810,7 +810,7 @@ export function MaterialsLibrary({
                         key={t}
                         type="button"
                         onClick={() => addTag(t)}
-                        className="rounded-full border border-[#E5DDD0] bg-[#FAF7F2] px-2.5 py-0.5 text-[11px] text-[#5C645E] hover:border-[#3B6E57] cursor-pointer"
+                        className="rounded-full border border-[#E3EBDD] bg-[#FBFCF7] px-2.5 py-0.5 text-[11px] text-[#5C645E] hover:border-[#A9DAB6] cursor-pointer"
                       >
                         + {t}
                       </button>
@@ -828,14 +828,14 @@ export function MaterialsLibrary({
                 <button
                   type="button"
                   onClick={() => setShowUpload(false)}
-                  className="rounded-xl border border-[#E5DDD0] bg-white px-4 py-2 text-xs font-medium text-[#1F2421] hover:bg-[#F3EDE3] cursor-pointer"
+                  className="rounded-xl border border-[#E3EBDD] bg-white px-4 py-2 text-xs font-medium text-[#1F2421] hover:bg-[#F3EDE3] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={uploading}
-                  className="rounded-xl bg-[#3B6E57] px-4 py-2 text-xs font-medium text-white hover:bg-[#2E5744] disabled:opacity-60 cursor-pointer"
+                  className="rounded-xl bg-[#DDF3E3] px-4 py-2 text-xs font-medium text-[#285C3D] hover:bg-[#B9E2C3] disabled:opacity-60 cursor-pointer"
                 >
                   {uploading ? "Uploading..." : "Publish material"}
                 </button>

@@ -62,7 +62,7 @@ export default async function MemberProfilePage({
         Back to People
       </Link>
 
-      <div className="rounded-2xl border border-[#E5DDD0] bg-white p-6 sm:p-8 space-y-6">
+      <div className="rounded-2xl border border-[#E3EBDD] bg-white p-6 sm:p-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-5">
           <div className="flex items-start gap-4">
             <Avatar
@@ -76,7 +76,7 @@ export default async function MemberProfilePage({
                   {profile.full_name}
                 </h1>
                 {profile.role === "admin" && (
-                  <span className="rounded-full bg-[#3B6E57]/12 px-2.5 py-0.5 text-xs font-medium text-[#3B6E57]">
+                  <span className="rounded-full bg-[#DDF3E3] px-2.5 py-0.5 text-xs font-medium text-[#477D5A]">
                     Admin
                   </span>
                 )}
@@ -93,8 +93,8 @@ export default async function MemberProfilePage({
               </p>
 
               {profile.main_domain && (
-                <p className="inline-flex items-center gap-1.5 rounded-full border border-[#E5DDD0] bg-[#FAF7F2] px-3 py-1 text-xs font-medium text-[#1F2421]">
-                  <Compass className="h-3.5 w-3.5 text-[#3B6E57]" />
+                <p className="inline-flex items-center gap-1.5 rounded-full border border-[#E3EBDD] bg-[#FBFCF7] px-3 py-1 text-xs font-medium text-[#1F2421]">
+                  <Compass className="h-3.5 w-3.5 text-[#477D5A]" />
                   {profile.main_domain.name}
                 </p>
               )}
@@ -105,7 +105,7 @@ export default async function MemberProfilePage({
             {isMe ? (
               <Link
                 href="/profile"
-                className="rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] px-4 py-2 text-sm font-medium text-[#1F2421] hover:bg-[#F3EDE3]"
+                className="rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] px-4 py-2 text-sm font-medium text-[#1F2421] hover:bg-[#F3EDE3]"
               >
                 Edit my profile
               </Link>
@@ -125,7 +125,7 @@ export default async function MemberProfilePage({
         {(profile.open_to_mentoring || profile.looking_for_guidance) && (
           <div className="flex flex-wrap gap-2">
             {profile.open_to_mentoring && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#3B6E57]/12 px-3 py-1 text-xs font-medium text-[#2A5240]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DDF3E3] px-3 py-1 text-xs font-medium text-[#355E43]">
                 <Sparkles className="h-3.5 w-3.5" />
                 Open to mentoring
               </span>
@@ -140,7 +140,7 @@ export default async function MemberProfilePage({
         )}
 
         {profile.bio && (
-          <div className="border-t border-[#E5DDD0] pt-5">
+          <div className="border-t border-[#E3EBDD] pt-5">
             <h2 className="text-xs font-medium uppercase tracking-wider text-[#5C645E] mb-2">
               About
             </h2>
@@ -150,9 +150,9 @@ export default async function MemberProfilePage({
           </div>
         )}
 
-        <div className="grid gap-4 sm:grid-cols-2 border-t border-[#E5DDD0] pt-5">
-          <div className="rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] p-4">
-            <h2 className="text-xs font-medium uppercase tracking-wider text-[#3B6E57] mb-1.5">
+        <div className="grid gap-4 sm:grid-cols-2 border-t border-[#E3EBDD] pt-5">
+          <div className="rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] p-4">
+            <h2 className="text-xs font-medium uppercase tracking-wider text-[#477D5A] mb-1.5">
               What I can help with
             </h2>
             <p className="text-sm text-[#1F2421] leading-relaxed">
@@ -160,7 +160,7 @@ export default async function MemberProfilePage({
             </p>
           </div>
 
-          <div className="rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] p-4">
+          <div className="rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] p-4">
             <h2 className="text-xs font-medium uppercase tracking-wider text-[#C46345] mb-1.5">
               What I want to learn
             </h2>
@@ -170,7 +170,7 @@ export default async function MemberProfilePage({
           </div>
         </div>
 
-        <div className="border-t border-[#E5DDD0] pt-5">
+        <div className="border-t border-[#E3EBDD] pt-5">
           <h2 className="text-xs font-medium uppercase tracking-wider text-[#5C645E] mb-2.5">
             Skills &amp; tools
           </h2>
@@ -179,7 +179,7 @@ export default async function MemberProfilePage({
               {profile.skills.map((skill) => (
                 <span
                   key={skill}
-                  className="rounded-full border border-[#E5DDD0] bg-[#FAF7F2] px-3 py-1 text-xs font-medium text-[#1F2421]"
+                  className="rounded-full border border-[#E3EBDD] bg-[#FBFCF7] px-3 py-1 text-xs font-medium text-[#1F2421]"
                 >
                   {skill}
                 </span>
@@ -191,12 +191,12 @@ export default async function MemberProfilePage({
         </div>
 
         {profile.main_domain && (
-          <div className="border-t border-[#E5DDD0] pt-5 flex flex-wrap items-center gap-3">
+          <div className="border-t border-[#E3EBDD] pt-5 flex flex-wrap items-center gap-3">
             <Link
               href={`/materials?domain=${profile.main_domain.slug}`}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5DDD0] bg-white px-3.5 py-2 text-xs font-medium text-[#1F2421] hover:bg-[#F3EDE3]"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E3EBDD] bg-white px-3.5 py-2 text-xs font-medium text-[#1F2421] hover:bg-[#F3EDE3]"
             >
-              <BookOpen className="h-3.5 w-3.5 text-[#3B6E57]" />
+              <BookOpen className="h-3.5 w-3.5 text-[#477D5A]" />
               Explore {profile.main_domain.name} materials
             </Link>
           </div>

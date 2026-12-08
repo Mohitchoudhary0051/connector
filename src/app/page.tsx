@@ -22,8 +22,8 @@ export default async function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] text-[#1F2421] flex flex-col">
-      <header className="border-b border-[#E5DDD0] bg-[#FAF7F2]">
+    <div className="min-h-screen bg-[#FBFCF7] text-[#1F2421] flex flex-col">
+      <header className="border-b border-[#E3EBDD] bg-[#FBFCF7]">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
           <Link href="/" className="flex items-center gap-2.5">
             <ConnectorLogo size={32} />
@@ -34,13 +34,13 @@ export default async function HomePage() {
           <div className="flex items-center gap-3">
             <Link
               href="/login"
-              className="rounded-xl px-4 py-2 text-sm font-medium text-[#1F2421] hover:bg-[#EAE2D4] transition-colors"
+              className="rounded-xl px-4 py-2 text-sm font-medium text-[#1F2421] hover:bg-[#E8F1E6] transition-colors"
             >
               Sign in
             </Link>
             <Link
               href="/signup"
-              className="rounded-xl bg-[#3B6E57] px-4 py-2 text-sm font-medium text-white hover:bg-[#2E5744] transition-colors"
+              className="rounded-xl bg-[#DDF3E3] px-4 py-2 text-sm font-medium text-[#285C3D] hover:bg-[#B9E2C3] transition-colors"
             >
               Join with invite
             </Link>
@@ -50,7 +50,7 @@ export default async function HomePage() {
 
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-5 py-14 sm:py-20">
         <div className="max-w-2xl space-y-6">
-          <p className="inline-flex items-center rounded-full border border-[#E5DDD0] bg-[#F3EDE3] px-3 py-1 text-xs font-medium text-[#3B6E57]">
+          <p className="inline-flex items-center rounded-full border border-[#E3EBDD] bg-[#F3EDE3] px-3 py-1 text-xs font-medium text-[#477D5A]">
             Invite-only campus space
           </p>
           <h1 className="font-serif text-4xl sm:text-5xl font-semibold leading-[1.12] tracking-tight text-[#1F2421]">
@@ -65,24 +65,24 @@ export default async function HomePage() {
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <Link
               href="/signup"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#3B6E57] px-6 py-3 text-sm font-medium text-white hover:bg-[#2E5744] transition-colors"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#DDF3E3] px-6 py-3 text-sm font-medium text-[#285C3D] hover:bg-[#B9E2C3] transition-colors"
             >
               Join with invite code
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/login"
-              className="rounded-xl border border-[#E5DDD0] bg-white px-6 py-3 text-sm font-medium text-[#1F2421] hover:bg-[#F3EDE3] transition-colors"
+              className="rounded-xl border border-[#E3EBDD] bg-white px-6 py-3 text-sm font-medium text-[#1F2421] hover:bg-[#F3EDE3] transition-colors"
             >
               Sign in
             </Link>
           </div>
         </div>
 
-        <div className="mt-14 grid gap-6 border-t border-[#E5DDD0] pt-8 sm:grid-cols-3">
+        <div className="mt-14 grid gap-6 border-t border-[#E3EBDD] pt-8 sm:grid-cols-3">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#1F2421]">
-              <MessageSquare className="h-4 w-4 text-[#3B6E57]" />
+              <MessageSquare className="h-4 w-4 text-[#477D5A]" />
               Domain Rooms &amp; DMs
             </div>
             <p className="text-sm text-[#5C645E] leading-relaxed">

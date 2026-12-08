@@ -54,7 +54,7 @@ export default function RootLayout({
       lang="en"
       className={`${fraunces.variable} ${dmSans.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#FAF7F2] text-[#1F2421] font-sans selection:bg-[#3B6E57]/15 selection:text-[#1F2421]">
+      <body className="min-h-full bg-[#FBFCF7] text-[#1F2421] font-sans selection:bg-[#DDF3E3] selection:text-[#1F2421]">
         <PwaProvider>{children}</PwaProvider>
       </body>
     </html>

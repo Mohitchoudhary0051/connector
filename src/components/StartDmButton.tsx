@@ -46,7 +46,7 @@ export function StartDmButton({
       type="button"
       onClick={handleStartDm}
       disabled={opening}
-      className={`inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#3B6E57] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#2E5744] disabled:opacity-60 transition-colors cursor-pointer ${className}`}
+      className={`inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#DDF3E3] px-3.5 py-2 text-xs font-medium text-[#285C3D] hover:bg-[#B9E2C3] disabled:opacity-60 transition-colors cursor-pointer ${className}`}
     >
       <MessageSquare className="h-3.5 w-3.5" />
       <span>{opening ? "Opening..." : label}</span>

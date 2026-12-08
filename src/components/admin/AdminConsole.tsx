@@ -196,20 +196,20 @@ export function AdminConsole({
       </div>
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-[#E5DDD0] pb-3">
+      <div className="flex flex-wrap gap-2 border-b border-[#E3EBDD] pb-3">
         <button
           type="button"
           onClick={() => setTab("reports")}
           className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium cursor-pointer ${
             tab === "reports"
-              ? "bg-[#3B6E57] text-white"
-              : "border border-[#E5DDD0] bg-white text-[#1F2421] hover:bg-[#F3EDE3]"
+              ? "bg-[#DDF3E3] text-[#285C3D]"
+              : "border border-[#E3EBDD] bg-white text-[#1F2421] hover:bg-[#F3EDE3]"
           }`}
         >
           <Flag className="h-4 w-4" />
           Reports
           {openReportCount > 0 && (
-            <span className="rounded-full bg-[#C46345] px-2 py-0.5 text-[11px] font-semibold text-white">
+            <span className="rounded-full bg-[#F9DDD2] text-[#914B37] px-2 py-0.5 text-[11px] font-semibold text-white">
               {openReportCount}
             </span>
           )}
@@ -220,8 +220,8 @@ export function AdminConsole({
           onClick={() => setTab("members")}
           className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium cursor-pointer ${
             tab === "members"
-              ? "bg-[#3B6E57] text-white"
-              : "border border-[#E5DDD0] bg-white text-[#1F2421] hover:bg-[#F3EDE3]"
+              ? "bg-[#DDF3E3] text-[#285C3D]"
+              : "border border-[#E3EBDD] bg-white text-[#1F2421] hover:bg-[#F3EDE3]"
           }`}
         >
           <Users className="h-4 w-4" />
@@ -233,8 +233,8 @@ export function AdminConsole({
           onClick={() => setTab("content")}
           className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium cursor-pointer ${
             tab === "content"
-              ? "bg-[#3B6E57] text-white"
-              : "border border-[#E5DDD0] bg-white text-[#1F2421] hover:bg-[#F3EDE3]"
+              ? "bg-[#DDF3E3] text-[#285C3D]"
+              : "border border-[#E3EBDD] bg-white text-[#1F2421] hover:bg-[#F3EDE3]"
           }`}
         >
           <ShieldAlert className="h-4 w-4" />
@@ -246,18 +246,18 @@ export function AdminConsole({
       {tab === "reports" && (
         <div className="space-y-3">
           {reports.length === 0 ? (
-            <div className="rounded-2xl border border-[#E5DDD0] bg-white p-8 text-center text-sm text-[#5C645E]">
+            <div className="rounded-2xl border border-[#E3EBDD] bg-white p-8 text-center text-sm text-[#5C645E]">
               No reports submitted yet. Everything looks calm on campus!
             </div>
           ) : (
             reports.map((rep) => (
               <div
                 key={rep.id}
-                className="rounded-2xl border border-[#E5DDD0] bg-white p-5 space-y-3"
+                className="rounded-2xl border border-[#E3EBDD] bg-white p-5 space-y-3"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full border border-[#E5DDD0] bg-[#FAF7F2] px-2.5 py-0.5 text-xs font-medium capitalize text-[#1F2421]">
+                    <span className="rounded-full border border-[#E3EBDD] bg-[#FBFCF7] px-2.5 py-0.5 text-xs font-medium capitalize text-[#1F2421]">
                       {rep.target_type}
                     </span>
                     <span
@@ -265,7 +265,7 @@ export function AdminConsole({
                         rep.status === "open"
                           ? "bg-[#C46345]/15 text-[#9B3D22]"
                           : rep.status === "resolved"
-                          ? "bg-[#3B6E57]/15 text-[#244737]"
+                          ? "bg-[#DDF3E3] text-[#355E43]"
                           : "bg-[#F3EDE3] text-[#5C645E]"
                       }`}
                     >
@@ -288,7 +288,7 @@ export function AdminConsole({
                   )}
                 </div>
 
-                <div className="rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] p-3 text-xs text-[#1F2421]">
+                <div className="rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] p-3 text-xs text-[#1F2421]">
                   <p className="font-medium text-[#5C645E] mb-1">
                     Reported content
                     {rep.target_author_name
@@ -305,7 +305,7 @@ export function AdminConsole({
                       type="button"
                       disabled={busyId === rep.id}
                       onClick={() => handleResolveReport(rep, "remove_content")}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#C46345] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#A95035] disabled:opacity-50 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#F9DDD2] text-[#914B37] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#F4C8B6] disabled:opacity-50 cursor-pointer"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                       {rep.target_type === "profile"
@@ -337,9 +337,9 @@ export function AdminConsole({
                       type="button"
                       disabled={busyId === rep.id}
                       onClick={() => handleResolveReport(rep, "dismiss")}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5DDD0] bg-white px-3.5 py-2 text-xs font-medium text-[#1F2421] hover:bg-[#F3EDE3] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#E3EBDD] bg-white px-3.5 py-2 text-xs font-medium text-[#1F2421] hover:bg-[#F3EDE3] cursor-pointer"
                     >
-                      <CheckCircle2 className="h-3.5 w-3.5 text-[#3B6E57]" />
+                      <CheckCircle2 className="h-3.5 w-3.5 text-[#477D5A]" />
                       Dismiss
                     </button>
                   </div>
@@ -360,11 +360,11 @@ export function AdminConsole({
               value={memberSearch}
               onChange={(e) => setMemberSearch(e.target.value)}
               placeholder="Search members by name, email, or branch..."
-              className="w-full rounded-xl border border-[#E5DDD0] bg-white pl-10 pr-3.5 py-2.5 text-sm text-[#1F2421] focus:border-[#3B6E57] focus:outline-none"
+              className="w-full rounded-xl border border-[#E3EBDD] bg-white pl-10 pr-3.5 py-2.5 text-sm text-[#1F2421] focus:border-[#A9DAB6] focus:outline-none"
             />
           </div>
 
-          <div className="rounded-2xl border border-[#E5DDD0] bg-white divide-y divide-[#E5DDD0]">
+          <div className="rounded-2xl border border-[#E3EBDD] bg-white divide-y divide-[#E5DDD0]">
             {filteredMembers.map((member) => {
               const isSelf = member.id === currentAdminId;
               return (
@@ -384,7 +384,7 @@ export function AdminConsole({
                           {member.full_name}
                         </p>
                         {member.role === "admin" && (
-                          <span className="rounded-full bg-[#3B6E57]/12 px-2 py-0.5 text-[11px] font-medium text-[#3B6E57]">
+                          <span className="rounded-full bg-[#DDF3E3] px-2 py-0.5 text-[11px] font-medium text-[#477D5A]">
                             Admin
                           </span>
                         )}
@@ -408,7 +408,7 @@ export function AdminConsole({
                         type="button"
                         disabled={busyId === member.id}
                         onClick={() => handleToggleRole(member)}
-                        className="inline-flex items-center gap-1 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] px-3 py-1.5 text-xs font-medium text-[#1F2421] hover:bg-[#F3EDE3] cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] px-3 py-1.5 text-xs font-medium text-[#1F2421] hover:bg-[#F3EDE3] cursor-pointer"
                       >
                         <Shield className="h-3.5 w-3.5" />
                         {member.role === "admin" ? "Make member" : "Make admin"}
@@ -419,7 +419,7 @@ export function AdminConsole({
                         onClick={() => handleToggleSuspend(member)}
                         className={`inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-medium cursor-pointer ${
                           member.is_suspended
-                            ? "bg-[#3B6E57] text-white hover:bg-[#2E5744]"
+                            ? "bg-[#DDF3E3] text-[#285C3D] hover:bg-[#B9E2C3]"
                             : "border border-[#C46345]/40 bg-white text-[#9B3D22] hover:bg-[#C46345]/10"
                         }`}
                       >
@@ -447,7 +447,7 @@ export function AdminConsole({
       {/* Tab 3: Materials & Domains */}
       {tab === "content" && (
         <div className="grid gap-6 lg:grid-cols-2">
-          <div className="rounded-2xl border border-[#E5DDD0] bg-white p-5 space-y-3">
+          <div className="rounded-2xl border border-[#E3EBDD] bg-white p-5 space-y-3">
             <h2 className="font-serif text-lg font-semibold text-[#1F2421]">
               Recent Materials ({materials.length})
             </h2>
@@ -484,7 +484,7 @@ export function AdminConsole({
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#E5DDD0] bg-white p-5 space-y-3">
+          <div className="rounded-2xl border border-[#E3EBDD] bg-white p-5 space-y-3">
             <h2 className="font-serif text-lg font-semibold text-[#1F2421]">
               Domains ({domains.length})
             </h2>

@@ -33,8 +33,8 @@ export default async function AppLayout({
 
   if (!profile) {
     return (
-      <main className="min-h-screen bg-[#FAF7F2] px-4 py-12 flex items-center justify-center">
-        <div className="w-full max-w-md rounded-2xl border border-[#E5DDD0] bg-white p-8 space-y-4">
+      <main className="min-h-screen bg-[#FBFCF7] px-4 py-12 flex items-center justify-center">
+        <div className="w-full max-w-md rounded-2xl border border-[#E3EBDD] bg-white p-8 space-y-4">
           <h1 className="font-serif text-2xl font-semibold text-[#1F2421]">
             Profile not found
           </h1>
@@ -51,8 +51,8 @@ export default async function AppLayout({
 
   if (profile.is_suspended) {
     return (
-      <main className="min-h-screen bg-[#FAF7F2] px-4 py-12 flex items-center justify-center">
-        <div className="w-full max-w-md rounded-2xl border border-[#E5DDD0] bg-white p-8 space-y-4">
+      <main className="min-h-screen bg-[#FBFCF7] px-4 py-12 flex items-center justify-center">
+        <div className="w-full max-w-md rounded-2xl border border-[#E3EBDD] bg-white p-8 space-y-4">
           <h1 className="font-serif text-2xl font-semibold text-[#1F2421]">
             Account suspended
           </h1>

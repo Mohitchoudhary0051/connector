@@ -29,8 +29,8 @@ export default async function OnboardingPage() {
 
   if (!profile) {
     return (
-      <main className="min-h-screen bg-[#FAF7F2] px-4 py-12 flex items-center justify-center">
-        <div className="w-full max-w-md rounded-2xl border border-[#E5DDD0] bg-white p-8 space-y-4">
+      <main className="min-h-screen bg-[#FBFCF7] px-4 py-12 flex items-center justify-center">
+        <div className="w-full max-w-md rounded-2xl border border-[#E3EBDD] bg-white p-8 space-y-4">
           <h1 className="font-serif text-2xl font-semibold text-[#1F2421]">
             Profile setup needed
           </h1>
@@ -46,7 +46,7 @@ export default async function OnboardingPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#FAF7F2] px-4 py-8 sm:py-12">
+    <main className="min-h-screen bg-[#FBFCF7] px-4 py-8 sm:py-12">
       <div className="mx-auto max-w-2xl space-y-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
@@ -56,7 +56,7 @@ export default async function OnboardingPage() {
                 Connector
               </span>
               {profile.role === "admin" && (
-                <span className="ml-2 rounded-full bg-[#3B6E57]/12 px-2.5 py-0.5 text-xs font-medium text-[#3B6E57]">
+                <span className="ml-2 rounded-full bg-[#DDF3E3] px-2.5 py-0.5 text-xs font-medium text-[#477D5A]">
                   Admin
                 </span>
               )}
@@ -65,9 +65,9 @@ export default async function OnboardingPage() {
           <SignOutButton />
         </div>
 
-        <div className="rounded-2xl border border-[#E5DDD0] bg-white p-6 sm:p-8 space-y-6">
-          <div className="space-y-1.5 border-b border-[#E5DDD0] pb-5">
-            <p className="text-xs font-medium uppercase tracking-wider text-[#3B6E57]">
+        <div className="rounded-2xl border border-[#E3EBDD] bg-white p-6 sm:p-8 space-y-6">
+          <div className="space-y-1.5 border-b border-[#E3EBDD] pb-5">
+            <p className="text-xs font-medium uppercase tracking-wider text-[#477D5A]">
               Step 1 of 1 · Student Profile
             </p>
             <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1F2421]">

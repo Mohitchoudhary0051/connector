@@ -42,9 +42,9 @@ export default function OfflinePage() {
     : { materials: [], chats: [] };
 
   return (
-    <main className="min-h-screen bg-[#FAF7F2] px-4 py-10 text-[#1F2421]">
+    <main className="min-h-screen bg-[#FBFCF7] px-4 py-10 text-[#1F2421]">
       <div className="mx-auto max-w-3xl space-y-6">
-        <div className="rounded-2xl border border-[#E5DDD0] bg-white p-6 sm:p-8 space-y-4">
+        <div className="rounded-2xl border border-[#E3EBDD] bg-white p-6 sm:p-8 space-y-4">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-2.5">
               <ConnectorLogo size={32} />
@@ -68,14 +68,14 @@ export default function OfflinePage() {
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#3B6E57] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#2E5744] cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#DDF3E3] px-4 py-2.5 text-sm font-medium text-[#285C3D] hover:bg-[#B9E2C3] cursor-pointer"
             >
               <RefreshCw className="h-4 w-4" />
               Try reconnecting
             </button>
             <Link
               href="/chats"
-              className="rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] px-4 py-2.5 text-sm font-medium text-[#1F2421] hover:bg-[#F3EDE3]"
+              className="rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] px-4 py-2.5 text-sm font-medium text-[#1F2421] hover:bg-[#F3EDE3]"
             >
               Open cached chats
             </Link>
@@ -83,9 +83,9 @@ export default function OfflinePage() {
         </div>
 
         {cachedMaterials.length > 0 && (
-          <section className="rounded-2xl border border-[#E5DDD0] bg-white p-6 space-y-4">
+          <section className="rounded-2xl border border-[#E3EBDD] bg-white p-6 space-y-4">
             <div className="flex items-center gap-2">
-              <BookOpen className="h-4 w-4 text-[#3B6E57]" />
+              <BookOpen className="h-4 w-4 text-[#477D5A]" />
               <h2 className="font-serif text-lg font-semibold">
                 Cached Study Materials ({cachedMaterials.length})
               </h2>
@@ -111,9 +111,9 @@ export default function OfflinePage() {
         )}
 
         {cachedChats.length > 0 && (
-          <section className="rounded-2xl border border-[#E5DDD0] bg-white p-6 space-y-4">
+          <section className="rounded-2xl border border-[#E3EBDD] bg-white p-6 space-y-4">
             <div className="flex items-center gap-2">
-              <MessageSquare className="h-4 w-4 text-[#3B6E57]" />
+              <MessageSquare className="h-4 w-4 text-[#477D5A]" />
               <h2 className="font-serif text-lg font-semibold">
                 Recent Cached Chats
               </h2>
@@ -122,7 +122,7 @@ export default function OfflinePage() {
               {cachedChats.slice(0, 3).map((room) => (
                 <div
                   key={room.roomId}
-                  className="rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] p-4 space-y-2"
+                  className="rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] p-4 space-y-2"
                 >
                   {room.messages.slice(-5).map((m) => (
                     <p key={m.id} className="text-xs text-[#1F2421]">

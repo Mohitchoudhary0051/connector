@@ -6,8 +6,8 @@ export default function SetupPage() {
   const { isConfigured, urlError } = getSupabaseConfig();
 
   return (
-    <main className="min-h-screen bg-[#FAF7F2] px-4 py-12 flex items-center justify-center">
-      <div className="w-full max-w-xl rounded-2xl border border-[#E5DDD0] bg-white p-8">
+    <main className="min-h-screen bg-[#FBFCF7] px-4 py-12 flex items-center justify-center">
+      <div className="w-full max-w-xl rounded-2xl border border-[#E3EBDD] bg-white p-8">
         <div className="flex items-center gap-3 mb-6">
           <ConnectorLogo size={36} />
           <div>
@@ -28,7 +28,7 @@ export default function SetupPage() {
             </p>
             <Link
               href="/signup"
-              className="inline-flex items-center justify-center rounded-xl bg-[#3B6E57] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#2E5744] transition-colors"
+              className="inline-flex items-center justify-center rounded-xl bg-[#DDF3E3] px-5 py-2.5 text-sm font-medium text-[#285C3D] hover:bg-[#B9E2C3] transition-colors"
             >
               Go to Sign Up
             </Link>
@@ -46,7 +46,7 @@ export default function SetupPage() {
               your Supabase dashboard (<strong>Project Settings &rarr; Data API / API</strong>):
             </p>
 
-            <pre className="overflow-x-auto rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] p-4 text-xs text-[#1F2421]">
+            <pre className="overflow-x-auto rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] p-4 text-xs text-[#1F2421]">
 {`NEXT_PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-or-publishable-key
 SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key

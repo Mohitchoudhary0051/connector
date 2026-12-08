@@ -114,8 +114,8 @@ export function PeopleDirectory({
             Discover seniors and batchmates by field, skills, or mentoring availability.
           </p>
         </div>
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-[#E5DDD0] bg-white px-3.5 py-1.5 text-xs font-medium text-[#5C645E]">
-          <Users className="h-3.5 w-3.5 text-[#3B6E57]" />
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-[#E3EBDD] bg-white px-3.5 py-1.5 text-xs font-medium text-[#5C645E]">
+          <Users className="h-3.5 w-3.5 text-[#477D5A]" />
           <span>
             {filtered.length} of {profiles.length}{" "}
             {profiles.length === 1 ? "member" : "members"}
@@ -124,7 +124,7 @@ export function PeopleDirectory({
       </div>
 
       {/* Search and Filter Bar */}
-      <div className="rounded-2xl border border-[#E5DDD0] bg-white p-4 sm:p-5 space-y-4">
+      <div className="rounded-2xl border border-[#E3EBDD] bg-white p-4 sm:p-5 space-y-4">
         <div className="grid gap-3 md:grid-cols-12">
           <div className="relative md:col-span-5">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A918C]" />
@@ -133,7 +133,7 @@ export function PeopleDirectory({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by name or skill (e.g. React, Verilog, GATE)..."
-              className="w-full rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] pl-10 pr-3.5 py-2.5 text-sm text-[#1F2421] placeholder:text-[#8A918C] focus:border-[#3B6E57] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] pl-10 pr-3.5 py-2.5 text-sm text-[#1F2421] placeholder:text-[#8A918C] focus:border-[#A9DAB6] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -142,7 +142,7 @@ export function PeopleDirectory({
               aria-label="Filter by domain"
               value={domainId}
               onChange={(e) => setDomainId(e.target.value)}
-              className="w-full rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] px-3 py-2.5 text-sm text-[#1F2421] focus:border-[#3B6E57] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] px-3 py-2.5 text-sm text-[#1F2421] focus:border-[#A9DAB6] focus:bg-white focus:outline-none"
             >
               <option value="">All domains</option>
               {sortedDomains.map((d) => (
@@ -158,7 +158,7 @@ export function PeopleDirectory({
               aria-label="Filter by year"
               value={year}
               onChange={(e) => setYear(e.target.value)}
-              className="w-full rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] px-3 py-2.5 text-sm text-[#1F2421] focus:border-[#3B6E57] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] px-3 py-2.5 text-sm text-[#1F2421] focus:border-[#A9DAB6] focus:bg-white focus:outline-none"
             >
               <option value="">All years</option>
               {availableYears.map((y) => (
@@ -174,7 +174,7 @@ export function PeopleDirectory({
               aria-label="Filter by branch"
               value={branch}
               onChange={(e) => setBranch(e.target.value)}
-              className="w-full rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] px-3 py-2.5 text-sm text-[#1F2421] focus:border-[#3B6E57] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] px-3 py-2.5 text-sm text-[#1F2421] focus:border-[#A9DAB6] focus:bg-white focus:outline-none"
             >
               <option value="">All branches</option>
               {availableBranches.map((b) => (
@@ -193,8 +193,8 @@ export function PeopleDirectory({
               onClick={() => setMentoringFilter("all")}
               className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                 mentoringFilter === "all"
-                  ? "bg-[#1F2421] text-white"
-                  : "border border-[#E5DDD0] bg-[#FAF7F2] text-[#5C645E] hover:text-[#1F2421]"
+                  ? "bg-[#E7EDF7] text-[#355B8A]"
+                  : "border border-[#E3EBDD] bg-[#FBFCF7] text-[#5C645E] hover:text-[#1F2421]"
               }`}
             >
               Everyone
@@ -208,8 +208,8 @@ export function PeopleDirectory({
               }
               className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                 mentoringFilter === "mentors"
-                  ? "bg-[#3B6E57] text-white"
-                  : "border border-[#E5DDD0] bg-[#FAF7F2] text-[#2A5240] hover:border-[#3B6E57]"
+                  ? "bg-[#DDF3E3] text-[#285C3D]"
+                  : "border border-[#E3EBDD] bg-[#FBFCF7] text-[#355E43] hover:border-[#A9DAB6]"
               }`}
             >
               <Sparkles className="h-3.5 w-3.5" />
@@ -224,8 +224,8 @@ export function PeopleDirectory({
               }
               className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                 mentoringFilter === "guidance"
-                  ? "bg-[#C46345] text-white"
-                  : "border border-[#E5DDD0] bg-[#FAF7F2] text-[#9B3D22] hover:border-[#C46345]"
+                  ? "bg-[#F9DDD2] text-[#914B37]"
+                  : "border border-[#E3EBDD] bg-[#FBFCF7] text-[#9B3D22] hover:border-[#E99B7D]"
               }`}
             >
               <HeartHandshake className="h-3.5 w-3.5" />
@@ -248,7 +248,7 @@ export function PeopleDirectory({
 
       {/* Results */}
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-[#E5DDD0] bg-white p-10 text-center space-y-3">
+        <div className="rounded-2xl border border-[#E3EBDD] bg-white p-10 text-center space-y-3">
           <p className="font-serif text-lg font-semibold text-[#1F2421]">
             No matching profiles yet
           </p>
@@ -259,7 +259,7 @@ export function PeopleDirectory({
             <button
               type="button"
               onClick={clearAll}
-              className="rounded-xl bg-[#3B6E57] px-4 py-2 text-sm font-medium text-white hover:bg-[#2E5744] cursor-pointer"
+              className="rounded-xl bg-[#DDF3E3] px-4 py-2 text-sm font-medium text-[#285C3D] hover:bg-[#B9E2C3] cursor-pointer"
             >
               Show all members
             </button>
@@ -278,7 +278,7 @@ export function PeopleDirectory({
             return (
               <article
                 key={member.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#E5DDD0] bg-white p-5 space-y-4 hover:border-[#CFC4B2] transition-colors"
+                className="flex flex-col justify-between rounded-2xl border border-[#E3EBDD] bg-white p-5 space-y-4 hover:border-[#CFC4B2] transition-colors"
               >
                 <div className="space-y-3">
                   <div className="flex items-start gap-3.5">
@@ -292,7 +292,7 @@ export function PeopleDirectory({
                     <div className="min-w-0 flex-1">
                       <Link
                         href={`/people/${member.id}`}
-                        className="font-serif text-lg font-semibold text-[#1F2421] hover:text-[#3B6E57] truncate block leading-snug"
+                        className="font-serif text-lg font-semibold text-[#1F2421] hover:text-[#477D5A] truncate block leading-snug"
                       >
                         {member.full_name}
                       </Link>
@@ -307,13 +307,13 @@ export function PeopleDirectory({
                   {/* Domain & Status Badges */}
                   <div className="flex flex-wrap gap-1.5">
                     {member.main_domain && (
-                      <span className="inline-flex items-center gap-1 rounded-full border border-[#E5DDD0] bg-[#FAF7F2] px-2.5 py-0.5 text-xs font-medium text-[#1F2421]">
-                        <Compass className="h-3 w-3 text-[#3B6E57]" />
+                      <span className="inline-flex items-center gap-1 rounded-full border border-[#E3EBDD] bg-[#FBFCF7] px-2.5 py-0.5 text-xs font-medium text-[#1F2421]">
+                        <Compass className="h-3 w-3 text-[#477D5A]" />
                         {member.main_domain.name}
                       </span>
                     )}
                     {member.open_to_mentoring && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#3B6E57]/12 px-2.5 py-0.5 text-xs font-medium text-[#2A5240]">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#DDF3E3] px-2.5 py-0.5 text-xs font-medium text-[#355E43]">
                         <Sparkles className="h-3 w-3" />
                         Open to mentoring
                       </span>
@@ -346,7 +346,7 @@ export function PeopleDirectory({
                         </span>
                       ))}
                       {extraSkills > 0 && (
-                        <span className="rounded-md bg-[#FAF7F2] px-2 py-0.5 text-[11px] text-[#5C645E]">
+                        <span className="rounded-md bg-[#FBFCF7] px-2 py-0.5 text-[11px] text-[#5C645E]">
                           +{extraSkills}
                         </span>
                       )}
@@ -354,7 +354,7 @@ export function PeopleDirectory({
                   )}
                 </div>
 
-                <div className="pt-3 border-t border-[#E5DDD0] flex items-center justify-between gap-2">
+                <div className="pt-3 border-t border-[#E3EBDD] flex items-center justify-between gap-2">
                   <Link
                     href={`/people/${member.id}`}
                     className="text-xs font-medium text-[#5C645E] hover:text-[#1F2421] py-1"
@@ -365,7 +365,7 @@ export function PeopleDirectory({
                   {isMe ? (
                     <Link
                       href="/profile"
-                      className="rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] px-3 py-1.5 text-xs font-medium text-[#1F2421] hover:bg-[#F3EDE3]"
+                      className="rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] px-3 py-1.5 text-xs font-medium text-[#1F2421] hover:bg-[#F3EDE3]"
                     >
                       Edit profile
                     </Link>

@@ -16,7 +16,7 @@ const SIZE_CLASSES: Record<NonNullable<AvatarProps["size"]>, string> = {
 };
 
 const PALETTE = [
-  "bg-[#3B6E57]/15 text-[#2B5341]",
+  "bg-[#DDF3E3] text-[#355E43]",
   "bg-[#C46345]/15 text-[#9B452B]",
   "bg-[#2D6F74]/15 text-[#225458]",
   "bg-[#8B6F47]/15 text-[#695232]",
@@ -46,7 +46,7 @@ export function Avatar({ name, src, size = "md", className = "" }: AvatarProps) 
       <img
         src={src}
         alt={name}
-        className={`${sizeClass} shrink-0 rounded-full object-cover border border-[#E5DDD0] bg-[#F3EDE3] ${className}`}
+        className={`${sizeClass} shrink-0 rounded-full object-cover border border-[#E3EBDD] bg-[#F3EDE3] ${className}`}
       />
     );
   }
@@ -54,7 +54,7 @@ export function Avatar({ name, src, size = "md", className = "" }: AvatarProps) 
   return (
     <div
       aria-label={name}
-      className={`${sizeClass} ${getToneClass(name)} shrink-0 rounded-full border border-[#E5DDD0] flex items-center justify-center font-medium select-none ${className}`}
+      className={`${sizeClass} ${getToneClass(name)} shrink-0 rounded-full border border-[#E3EBDD] flex items-center justify-center font-medium select-none ${className}`}
     >
       {getInitials(name)}
     </div>

@@ -87,9 +87,9 @@ export function InstallBanner({ compact = false }: { compact?: boolean }) {
 
   if (isIosSafari) {
     return (
-      <div className="rounded-xl border border-[#E5DDD0] bg-white p-3 text-xs text-[#1F2421] flex items-start justify-between gap-2">
+      <div className="rounded-xl border border-[#E3EBDD] bg-white p-3 text-xs text-[#1F2421] flex items-start justify-between gap-2">
         <div className="flex items-start gap-2">
-          <Share className="h-4 w-4 text-[#3B6E57] shrink-0 mt-0.5" />
+          <Share className="h-4 w-4 text-[#477D5A] shrink-0 mt-0.5" />
           <p className="leading-snug">
             <span className="font-semibold">Install Connector:</span> Tap{" "}
             <strong>Share</strong>, then{" "}
@@ -110,14 +110,14 @@ export function InstallBanner({ compact = false }: { compact?: boolean }) {
 
   return (
     <div
-      className={`rounded-xl border border-[#3B6E57]/30 bg-[#3B6E57]/8 ${
+      className={`rounded-xl border border-[#A9DAB6]/30 bg-[#E7F5EA] ${
         compact ? "p-2.5" : "p-3"
       } flex items-center justify-between gap-2`}
     >
       <button
         type="button"
         onClick={handleInstallClick}
-        className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-[#3B6E57] px-3 py-2 text-xs font-medium text-white hover:bg-[#2E5744] transition-colors cursor-pointer"
+        className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-[#DDF3E3] px-3 py-2 text-xs font-medium text-[#285C3D] hover:bg-[#B9E2C3] transition-colors cursor-pointer"
       >
         <Download className="h-3.5 w-3.5" />
         Install Connector

@@ -20,7 +20,7 @@ export function ReportProfileButton({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5DDD0] bg-white px-3.5 py-2 text-xs font-medium text-[#5C645E] hover:border-[#C46345] hover:text-[#9B3D22] cursor-pointer"
+        className="inline-flex items-center gap-1.5 rounded-xl border border-[#E3EBDD] bg-white px-3.5 py-2 text-xs font-medium text-[#5C645E] hover:border-[#C46345] hover:text-[#9B3D22] cursor-pointer"
       >
         <Flag className="h-3.5 w-3.5" />
         Report user

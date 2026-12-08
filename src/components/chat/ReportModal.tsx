@@ -72,8 +72,8 @@ export function ReportModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1F2421]/40 px-4">
-      <div className="w-full max-w-md rounded-2xl border border-[#E5DDD0] bg-white p-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#53675A]/25 px-4">
+      <div className="w-full max-w-md rounded-2xl border border-[#E3EBDD] bg-white p-6">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2">
             <Flag className="h-4 w-4 text-[#C46345]" />
@@ -92,13 +92,13 @@ export function ReportModal({
         </div>
 
         {targetPreview && (
-          <p className="mt-3 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] px-3 py-2 text-xs text-[#5C645E] line-clamp-2">
+          <p className="mt-3 rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] px-3 py-2 text-xs text-[#5C645E] line-clamp-2">
             {targetPreview}
           </p>
         )}
 
         {submitted ? (
-          <div className="mt-5 rounded-xl border border-[#3B6E57]/30 bg-[#3B6E57]/10 p-4 text-sm text-[#244737]">
+          <div className="mt-5 rounded-xl border border-[#A9DAB6]/30 bg-[#E7F5EA] p-4 text-sm text-[#355E43]">
             Report sent to campus admins. Thank you for keeping Connector safe.
           </div>
         ) : (
@@ -110,7 +110,7 @@ export function ReportModal({
               <select
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                className="w-full rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] px-3 py-2 text-sm text-[#1F2421] focus:border-[#3B6E57] focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] px-3 py-2 text-sm text-[#1F2421] focus:border-[#A9DAB6] focus:bg-white focus:outline-none"
               >
                 {REASONS.map((r) => (
                   <option key={r} value={r}>
@@ -130,7 +130,7 @@ export function ReportModal({
                 value={details}
                 onChange={(e) => setDetails(e.target.value)}
                 placeholder="Any context that helps an admin review this..."
-                className="w-full rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] px-3 py-2 text-sm text-[#1F2421] focus:border-[#3B6E57] focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] px-3 py-2 text-sm text-[#1F2421] focus:border-[#A9DAB6] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -142,14 +142,14 @@ export function ReportModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-xl border border-[#E5DDD0] bg-white px-4 py-2 text-xs font-medium text-[#1F2421] hover:bg-[#F3EDE3] cursor-pointer"
+                className="rounded-xl border border-[#E3EBDD] bg-white px-4 py-2 text-xs font-medium text-[#1F2421] hover:bg-[#F3EDE3] cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="rounded-xl bg-[#C46345] px-4 py-2 text-xs font-medium text-white hover:bg-[#A95035] disabled:opacity-60 cursor-pointer"
+                className="rounded-xl bg-[#F9DDD2] text-[#914B37] px-4 py-2 text-xs font-medium text-white hover:bg-[#F4C8B6] disabled:opacity-60 cursor-pointer"
               >
                 {submitting ? "Sending..." : "Submit report"}
               </button>

@@ -41,11 +41,11 @@ export function AppShell({
     pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] text-[#1F2421] flex">
+    <div className="min-h-screen bg-[#FBFCF7] text-[#1F2421] flex">
       <SessionKeepAlive />
       {/* Desktop Left Sidebar */}
-      <aside className="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 border-r border-[#E5DDD0] bg-[#F6F1E8]">
-        <div className="flex items-center gap-2.5 px-5 py-5 border-b border-[#E5DDD0]">
+      <aside className="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 border-r border-[#E3EBDD] bg-[#F2F8F0]">
+        <div className="flex items-center gap-2.5 px-5 py-5 border-b border-[#E3EBDD]">
           <ConnectorLogo size={32} />
           <div className="min-w-0">
             <Link
@@ -69,8 +69,8 @@ export function AppShell({
                 prefetch={false}
                 className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                   active
-                    ? "bg-[#3B6E57] text-white"
-                    : "text-[#1F2421] hover:bg-[#EAE2D4]"
+                    ? "bg-[#DDF3E3] text-[#285C3D]"
+                    : "text-[#1F2421] hover:bg-[#E8F1E6]"
                 }`}
               >
                 <span className="flex items-center gap-3">
@@ -81,8 +81,8 @@ export function AppShell({
                   <span
                     className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                       active
-                        ? "bg-white/20 text-white"
-                        : "bg-[#C46345] text-white"
+                        ? "bg-[#C5E8CC] text-[#285C3D]"
+                        : "bg-[#F9DDD2] text-[#914B37]"
                     }`}
                   >
                     {unreadCount}
@@ -97,8 +97,8 @@ export function AppShell({
             prefetch={false}
             className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
               isActive("/domains")
-                ? "bg-[#3B6E57] text-white"
-                : "text-[#1F2421] hover:bg-[#EAE2D4]"
+                ? "bg-[#DDF3E3] text-[#285C3D]"
+                : "text-[#1F2421] hover:bg-[#E8F1E6]"
             }`}
           >
             <Compass className="h-4 w-4" />
@@ -111,8 +111,8 @@ export function AppShell({
               prefetch={false}
               className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                 isActive("/admin")
-                  ? "bg-[#3B6E57] text-white"
-                  : "text-[#1F2421] hover:bg-[#EAE2D4]"
+                  ? "bg-[#DDF3E3] text-[#285C3D]"
+                  : "text-[#1F2421] hover:bg-[#E8F1E6]"
               }`}
             >
               <ShieldCheck className="h-4 w-4" />
@@ -121,11 +121,11 @@ export function AppShell({
           )}
         </nav>
 
-        <div className="border-t border-[#E5DDD0] p-4 space-y-3">
+        <div className="border-t border-[#E3EBDD] p-4 space-y-3">
           <InstallBanner compact />
           <Link
             href="/profile"
-            className="flex items-center gap-3 rounded-xl p-1.5 hover:bg-[#EAE2D4] transition-colors"
+            className="flex items-center gap-3 rounded-xl p-1.5 hover:bg-[#E8F1E6] transition-colors"
           >
             <Avatar
               name={profile.full_name || "Student"}
@@ -149,7 +149,7 @@ export function AppShell({
       {/* Main Content Area */}
       <div className="flex-1 md:pl-64 flex flex-col min-h-screen">
         {/* Mobile Top Bar */}
-        <header className="md:hidden sticky top-0 z-30 border-b border-[#E5DDD0] bg-[#FAF7F2] px-4 py-3 pt-[max(0.75rem,env(safe-area-inset-top))] flex items-center justify-between">
+        <header className="md:hidden sticky top-0 z-30 border-b border-[#E3EBDD] bg-[#FBFCF7] px-4 py-3 pt-[max(0.75rem,env(safe-area-inset-top))] flex items-center justify-between">
           <Link href="/chats" className="flex items-center gap-2">
             <ConnectorLogo size={28} />
             <span className="font-serif text-lg font-semibold">Connector</span>
@@ -159,8 +159,8 @@ export function AppShell({
               href="/domains"
               className={`rounded-lg px-2.5 py-1.5 text-xs font-medium border ${
                 isActive("/domains")
-                  ? "border-[#3B6E57] bg-[#3B6E57] text-white"
-                  : "border-[#E5DDD0] bg-white text-[#1F2421]"
+                  ? "border-[#B5DDBE] bg-[#DDF3E3] text-[#285C3D]"
+                  : "border-[#E3EBDD] bg-white text-[#1F2421]"
               }`}
             >
               Domains
@@ -170,8 +170,8 @@ export function AppShell({
                 href="/admin"
                 className={`rounded-lg px-2.5 py-1.5 text-xs font-medium border ${
                   isActive("/admin")
-                    ? "border-[#3B6E57] bg-[#3B6E57] text-white"
-                    : "border-[#E5DDD0] bg-white text-[#1F2421]"
+                    ? "border-[#B5DDBE] bg-[#DDF3E3] text-[#285C3D]"
+                    : "border-[#E3EBDD] bg-white text-[#1F2421]"
                 }`}
               >
                 Admin
@@ -191,7 +191,7 @@ export function AppShell({
       {/* Mobile Bottom Tab Bar */}
       <nav
         aria-label="Mobile navigation"
-        className="md:hidden fixed inset-x-0 bottom-0 z-30 border-t border-[#E5DDD0] bg-[#FAF7F2] pb-[env(safe-area-inset-bottom)]"
+        className="md:hidden fixed inset-x-0 bottom-0 z-30 border-t border-[#E3EBDD] bg-[#FBFCF7] pb-[env(safe-area-inset-bottom)]"
       >
         <div className="grid grid-cols-4">
           {PRIMARY_NAV.map((item) => {
@@ -203,13 +203,13 @@ export function AppShell({
                 href={item.href}
                 prefetch={false}
                 className={`relative flex min-h-[56px] flex-col items-center justify-center gap-1 py-2 text-[11px] font-medium transition-colors ${
-                  active ? "text-[#3B6E57]" : "text-[#5C645E]"
+                  active ? "text-[#477D5A]" : "text-[#5C645E]"
                 }`}
               >
                 <span className="relative">
                   <Icon className="h-5 w-5" />
                   {item.href === "/chats" && unreadCount > 0 && (
-                    <span className="absolute -right-2 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C46345] px-1 text-[9px] font-bold text-white">
+                    <span className="absolute -right-2 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#F9DDD2] px-1 text-[9px] font-bold text-[#914B37]">
                       {unreadCount > 9 ? "9+" : unreadCount}
                     </span>
                   )}

@@ -59,8 +59,8 @@ export default function SignupPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#FAF7F2] px-4 py-10 flex items-center justify-center">
-      <div className="w-full max-w-md rounded-2xl border border-[#E5DDD0] bg-white p-7 sm:p-8">
+    <main className="min-h-screen bg-[#FBFCF7] px-4 py-10 flex items-center justify-center">
+      <div className="w-full max-w-md rounded-2xl border border-[#E3EBDD] bg-white p-7 sm:p-8">
         <Link href="/" className="inline-flex items-center gap-2.5 mb-6">
           <ConnectorLogo size={32} />
           <span className="font-serif text-xl font-semibold text-[#1F2421]">
@@ -77,12 +77,12 @@ export default function SignupPage() {
 
         {confirmMessage ? (
           <div className="mt-6 space-y-4">
-            <div className="rounded-xl border border-[#3B6E57]/30 bg-[#3B6E57]/10 p-4 text-sm text-[#244737] leading-relaxed">
+            <div className="rounded-xl border border-[#A9DAB6]/30 bg-[#E7F5EA] p-4 text-sm text-[#355E43] leading-relaxed">
               {confirmMessage}
             </div>
             <Link
               href="/login"
-              className="block w-full rounded-xl bg-[#3B6E57] px-4 py-2.5 text-center text-sm font-medium text-white hover:bg-[#2E5744] transition-colors"
+              className="block w-full rounded-xl bg-[#DDF3E3] px-4 py-2.5 text-center text-sm font-medium text-[#285C3D] hover:bg-[#B9E2C3] transition-colors"
             >
               Go to Sign in
             </Link>
@@ -110,7 +110,7 @@ export default function SignupPage() {
                 value={inviteCode}
                 onChange={(e) => setInviteCode(e.target.value)}
                 placeholder="Enter your campus invite code"
-                className="w-full rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] px-3.5 py-2.5 text-sm font-mono tracking-wide text-[#1F2421] placeholder:text-[#8A918C] focus:border-[#3B6E57] focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] px-3.5 py-2.5 text-sm font-mono tracking-wide text-[#1F2421] placeholder:text-[#8A918C] focus:border-[#A9DAB6] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -130,7 +130,7 @@ export default function SignupPage() {
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Ananya Sharma"
-                className="w-full rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] px-3.5 py-2.5 text-sm text-[#1F2421] placeholder:text-[#8A918C] focus:border-[#3B6E57] focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] px-3.5 py-2.5 text-sm text-[#1F2421] placeholder:text-[#8A918C] focus:border-[#A9DAB6] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -151,7 +151,7 @@ export default function SignupPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="ananya@college.edu"
-                className="w-full rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] px-3.5 py-2.5 text-sm text-[#1F2421] placeholder:text-[#8A918C] focus:border-[#3B6E57] focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] px-3.5 py-2.5 text-sm text-[#1F2421] placeholder:text-[#8A918C] focus:border-[#A9DAB6] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -172,7 +172,7 @@ export default function SignupPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="At least 6 characters"
-                className="w-full rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] px-3.5 py-2.5 text-sm text-[#1F2421] placeholder:text-[#8A918C] focus:border-[#3B6E57] focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] px-3.5 py-2.5 text-sm text-[#1F2421] placeholder:text-[#8A918C] focus:border-[#A9DAB6] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -185,7 +185,7 @@ export default function SignupPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-[#3B6E57] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#2E5744] disabled:opacity-60 transition-colors cursor-pointer"
+              className="w-full rounded-xl bg-[#DDF3E3] px-4 py-2.5 text-sm font-medium text-[#285C3D] hover:bg-[#B9E2C3] disabled:opacity-60 transition-colors cursor-pointer"
             >
               {loading ? "Creating account..." : "Create account"}
             </button>
@@ -196,7 +196,7 @@ export default function SignupPage() {
           Already joined?{" "}
           <Link
             href="/login"
-            className="font-medium text-[#3B6E57] hover:underline"
+            className="font-medium text-[#477D5A] hover:underline"
           >
             Sign in
           </Link>

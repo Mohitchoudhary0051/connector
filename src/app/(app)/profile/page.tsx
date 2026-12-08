@@ -40,7 +40,7 @@ export default async function ProfilePage() {
         <div className="flex items-center gap-2.5">
           <Link
             href={`/people/${profile.id}`}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5DDD0] bg-white px-3.5 py-2 text-sm font-medium text-[#1F2421] hover:bg-[#F3EDE3] transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E3EBDD] bg-white px-3.5 py-2 text-sm font-medium text-[#1F2421] hover:bg-[#F3EDE3] transition-colors"
           >
             <span>Public view</span>
             <ExternalLink className="h-3.5 w-3.5 text-[#5C645E]" />
@@ -52,7 +52,7 @@ export default async function ProfilePage() {
       <InstallBanner />
       <PushPromptCard variant="settings" />
 
-      <div className="rounded-2xl border border-[#E5DDD0] bg-white p-6 sm:p-8">
+      <div className="rounded-2xl border border-[#E3EBDD] bg-white p-6 sm:p-8">
         <ProfileForm
           profile={profile as Profile}
           initialDomains={(domains ?? []) as Domain[]}

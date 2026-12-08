@@ -107,8 +107,8 @@ export function AddDomainModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1F2421]/40 px-4 py-6">
-      <div className="w-full max-w-md rounded-2xl border border-[#E5DDD0] bg-white p-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#53675A]/25 px-4 py-6">
+      <div className="w-full max-w-md rounded-2xl border border-[#E3EBDD] bg-white p-6">
         <div className="flex items-start justify-between gap-3">
           <div>
             <h2 className="font-serif text-xl font-semibold text-[#1F2421]">
@@ -147,7 +147,7 @@ export function AddDomainModal({
                 setError(null);
               }}
               placeholder="e.g. Quantum Computing or Aerospace"
-              className="w-full rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] px-3.5 py-2.5 text-sm text-[#1F2421] placeholder:text-[#8A918C] focus:border-[#3B6E57] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] px-3.5 py-2.5 text-sm text-[#1F2421] placeholder:text-[#8A918C] focus:border-[#A9DAB6] focus:bg-white focus:outline-none"
             />
 
             {exactDuplicate && (
@@ -173,7 +173,7 @@ export function AddDomainModal({
             )}
 
             {!exactDuplicate && similarDomains.length > 0 && (
-              <div className="mt-2 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] p-3">
+              <div className="mt-2 rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] p-3">
                 <p className="text-xs font-medium text-[#5C645E] mb-2">
                   Similar existing domains:
                 </p>
@@ -188,9 +188,9 @@ export function AddDomainModal({
                           onClose();
                         }
                       }}
-                      className="inline-flex items-center gap-1 rounded-full border border-[#E5DDD0] bg-white px-2.5 py-1 text-xs font-medium text-[#1F2421] hover:border-[#3B6E57] hover:text-[#3B6E57] cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-full border border-[#E3EBDD] bg-white px-2.5 py-1 text-xs font-medium text-[#1F2421] hover:border-[#A9DAB6] hover:text-[#477D5A] cursor-pointer"
                     >
-                      <Check className="h-3 w-3 text-[#3B6E57]" />
+                      <Check className="h-3 w-3 text-[#477D5A]" />
                       {sim.name}
                     </button>
                   ))}
@@ -213,7 +213,7 @@ export function AddDomainModal({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="What topics, tools, or projects belong in this field?"
-              className="w-full rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] px-3.5 py-2.5 text-sm text-[#1F2421] placeholder:text-[#8A918C] focus:border-[#3B6E57] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#E3EBDD] bg-[#FBFCF7] px-3.5 py-2.5 text-sm text-[#1F2421] placeholder:text-[#8A918C] focus:border-[#A9DAB6] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -227,14 +227,14 @@ export function AddDomainModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-[#E5DDD0] bg-white px-4 py-2 text-sm font-medium text-[#1F2421] hover:bg-[#F3EDE3] cursor-pointer"
+              className="rounded-xl border border-[#E3EBDD] bg-white px-4 py-2 text-sm font-medium text-[#1F2421] hover:bg-[#F3EDE3] cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving || Boolean(exactDuplicate) || name.trim().length < 2}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#3B6E57] px-4 py-2 text-sm font-medium text-white hover:bg-[#2E5744] disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#DDF3E3] px-4 py-2 text-sm font-medium text-[#285C3D] hover:bg-[#B9E2C3] disabled:opacity-50 cursor-pointer"
             >
               <Plus className="h-4 w-4" />
               {saving ? "Creating..." : "Create domain"}

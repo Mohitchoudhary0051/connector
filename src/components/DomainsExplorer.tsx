@@ -51,7 +51,7 @@ export function DomainsExplorer({
         <button
           type="button"
           onClick={() => setShowModal(true)}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#3B6E57] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#2E5744] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#DDF3E3] px-4 py-2.5 text-sm font-medium text-[#285C3D] hover:bg-[#B9E2C3] transition-colors cursor-pointer"
         >
           <Plus className="h-4 w-4" />
           Add a domain
@@ -65,7 +65,7 @@ export function DomainsExplorer({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search domains (e.g. VLSI, Robotics, GATE)..."
-          className="w-full rounded-xl border border-[#E5DDD0] bg-white pl-10 pr-4 py-2.5 text-sm text-[#1F2421] placeholder:text-[#8A918C] focus:border-[#3B6E57] focus:outline-none"
+          className="w-full rounded-xl border border-[#E3EBDD] bg-white pl-10 pr-4 py-2.5 text-sm text-[#1F2421] placeholder:text-[#8A918C] focus:border-[#A9DAB6] focus:outline-none"
         />
       </div>
 
@@ -73,7 +73,7 @@ export function DomainsExplorer({
         {filtered.map((domain) => (
           <div
             key={domain.id}
-            className="flex flex-col justify-between rounded-2xl border border-[#E5DDD0] bg-white p-5"
+            className="flex flex-col justify-between rounded-2xl border border-[#E3EBDD] bg-white p-5"
           >
             <div>
               <div className="flex items-start justify-between gap-2">
@@ -90,28 +90,28 @@ export function DomainsExplorer({
               </p>
             </div>
 
-            <div className="mt-5 pt-4 border-t border-[#E5DDD0] flex flex-wrap items-center gap-2">
+            <div className="mt-5 pt-4 border-t border-[#E3EBDD] flex flex-wrap items-center gap-2">
               <Link
                 href={
                   domain.roomId
                     ? `/chats?room=${domain.roomId}`
                     : `/chats`
                 }
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#FAF7F2] border border-[#E5DDD0] px-3 py-1.5 text-xs font-medium text-[#1F2421] hover:border-[#3B6E57] hover:text-[#3B6E57] transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#FBFCF7] border border-[#E3EBDD] px-3 py-1.5 text-xs font-medium text-[#1F2421] hover:border-[#A9DAB6] hover:text-[#477D5A] transition-colors"
               >
                 <MessageSquare className="h-3.5 w-3.5" />
                 Chat room
               </Link>
               <Link
                 href={`/materials?domain=${domain.slug}`}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#FAF7F2] border border-[#E5DDD0] px-3 py-1.5 text-xs font-medium text-[#1F2421] hover:border-[#3B6E57] hover:text-[#3B6E57] transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#FBFCF7] border border-[#E3EBDD] px-3 py-1.5 text-xs font-medium text-[#1F2421] hover:border-[#A9DAB6] hover:text-[#477D5A] transition-colors"
               >
                 <BookOpen className="h-3.5 w-3.5" />
                 Materials
               </Link>
               <Link
                 href={`/people?domain=${domain.id}`}
-                className="ml-auto text-xs font-medium text-[#3B6E57] hover:underline"
+                className="ml-auto text-xs font-medium text-[#477D5A] hover:underline"
               >
                 People &rarr;
               </Link>
@@ -121,14 +121,14 @@ export function DomainsExplorer({
       </div>
 
       {filtered.length === 0 && (
-        <div className="rounded-2xl border border-[#E5DDD0] bg-white p-8 text-center space-y-3">
+        <div className="rounded-2xl border border-[#E3EBDD] bg-white p-8 text-center space-y-3">
           <p className="text-sm text-[#5C645E]">
             No domains matched &ldquo;{query}&rdquo;.
           </p>
           <button
             type="button"
             onClick={() => setShowModal(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#3B6E57] px-4 py-2 text-sm font-medium text-white hover:bg-[#2E5744] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#DDF3E3] px-4 py-2 text-sm font-medium text-[#285C3D] hover:bg-[#B9E2C3] cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             Add &ldquo;{query.trim()}&rdquo; as a domain
