@@ -21,16 +21,28 @@ export default async function PeoplePage({
   const [{ data: profiles }, { data: domains }] = await Promise.all([
     supabase
       .from("profiles")
-      .select("*, main_domain:domains(*)")
+      .select("*")
       .eq("is_suspended", false)
       .order("full_name"),
     supabase.from("domains").select("*").order("name"),
   ]);
 
+  const domainList = (domains ?? []) as Domain[];
+  const domainById = new Map(domainList.map((d) => [d.id, d]));
+
+  const hydratedProfiles: Profile[] = ((profiles ?? []) as Profile[]).map(
+    (p) => ({
+      ...p,
+      main_domain: p.main_domain_id
+        ? domainById.get(p.main_domain_id) ?? null
+        : null,
+    })
+  );
+
   return (
     <PeopleDirectory
-      profiles={(profiles ?? []) as Profile[]}
-      domains={(domains ?? []) as Domain[]}
+      profiles={hydratedProfiles}
+      domains={domainList}
       currentUserId={user.id}
       initialDomainId={initialDomainId ?? ""}
     />

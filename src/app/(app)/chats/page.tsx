@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { ChatWorkspace } from "@/components/chat/ChatWorkspace";
-import type { ChatRoom, Profile } from "@/types/database";
+import type { ChatRoom, Domain, Profile } from "@/types/database";
 
 export const dynamic = "force-dynamic";
 
@@ -34,13 +34,10 @@ export default async function ChatsPage({
     { data: rooms },
     { data: dmParticipants },
     { data: profiles },
+    { data: domains },
     { data: readStates },
   ] = await Promise.all([
-    supabase
-      .from("profiles")
-      .select("*, main_domain:domains(*)")
-      .eq("id", user.id)
-      .single(),
+    supabase.from("profiles").select("*").eq("id", user.id).maybeSingle(),
     supabase
       .from("chat_rooms")
       .select("*")
@@ -48,16 +45,28 @@ export default async function ChatsPage({
     supabase.from("dm_participants").select("room_id, user_id"),
     supabase
       .from("profiles")
-      .select("*, main_domain:domains(*)")
+      .select("*")
       .eq("is_suspended", false)
       .order("full_name"),
+    supabase.from("domains").select("*"),
     supabase
       .from("room_read_states")
       .select("room_id, last_read_at")
       .eq("user_id", user.id),
   ]);
 
-  if (!myProfile) redirect("/login");
+  if (!myProfile) redirect("/onboarding");
+
+  const domainById = new Map(
+    ((domains ?? []) as Domain[]).map((d) => [d.id, d])
+  );
+
+  const attachDomain = (p: Profile): Profile => ({
+    ...p,
+    main_domain: p.main_domain_id
+      ? domainById.get(p.main_domain_id) ?? null
+      : null,
+  });
 
   const roomList = (rooms ?? []) as ChatRoom[];
   const readStateMap: Record<string, string> = {};
@@ -72,10 +81,10 @@ export default async function ChatsPage({
 
   return (
     <ChatWorkspace
-      currentUser={myProfile as Profile}
+      currentUser={attachDomain(myProfile as Profile)}
       initialRooms={roomList}
       initialDmParticipants={dmParticipants ?? []}
-      initialProfiles={(profiles ?? []) as Profile[]}
+      initialProfiles={((profiles ?? []) as Profile[]).map(attachDomain)}
       initialReadStates={readStateMap}
       initialRoomId={resolvedRoomId}
     />

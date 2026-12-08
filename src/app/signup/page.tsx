@@ -2,11 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { ConnectorLogo } from "@/components/ConnectorLogo";
 
 export default function SignupPage() {
-  const router = useRouter();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -44,8 +42,7 @@ export default function SignupPage() {
         return;
       }
 
-      router.push("/onboarding");
-      router.refresh();
+      window.location.assign("/onboarding");
     } catch {
       setError("Network error while signing up. Please try again.");
       setLoading(false);

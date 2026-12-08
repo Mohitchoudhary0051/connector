@@ -19,11 +19,7 @@ export default async function ProfilePage() {
   if (!user) redirect("/login");
 
   const [{ data: profile }, { data: domains }] = await Promise.all([
-    supabase
-      .from("profiles")
-      .select("*, main_domain:domains(*)")
-      .eq("id", user.id)
-      .single(),
+    supabase.from("profiles").select("*").eq("id", user.id).maybeSingle(),
     supabase.from("domains").select("*").order("name"),
   ]);
 

@@ -2,12 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { ConnectorLogo } from "@/components/ConnectorLogo";
 import { createClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -36,7 +34,7 @@ export default function LoginPage() {
           .from("profiles")
           .select("onboarding_completed, is_suspended")
           .eq("id", data.user.id)
-          .single();
+          .maybeSingle();
 
         if (profile?.is_suspended) {
           await supabase.auth.signOut();
@@ -45,12 +43,11 @@ export default function LoginPage() {
           return;
         }
 
-        if (profile && !profile.onboarding_completed) {
-          router.push("/onboarding");
+        if (!profile || !profile.onboarding_completed) {
+          window.location.assign("/onboarding");
         } else {
-          router.push("/chats");
+          window.location.assign("/chats");
         }
-        router.refresh();
       }
     } catch (err) {
       setError(

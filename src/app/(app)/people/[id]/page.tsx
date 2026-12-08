@@ -31,15 +31,25 @@ export default async function MemberProfilePage({
 
   const { data: member } = await supabase
     .from("profiles")
-    .select("*, main_domain:domains(*)")
+    .select("*")
     .eq("id", id)
-    .single();
+    .maybeSingle();
 
   if (!member) {
     notFound();
   }
 
-  const profile = member as Profile;
+  let mainDomain = null;
+  if (member.main_domain_id) {
+    const { data: dom } = await supabase
+      .from("domains")
+      .select("*")
+      .eq("id", member.main_domain_id)
+      .maybeSingle();
+    mainDomain = dom ?? null;
+  }
+
+  const profile: Profile = { ...(member as Profile), main_domain: mainDomain };
   const isMe = profile.id === user.id;
 
   return (

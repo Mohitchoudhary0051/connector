@@ -22,13 +22,27 @@ export default async function OnboardingPage() {
     redirect("/login");
   }
 
-  const [{ data: profile }, { data: domains }] = await Promise.all([
-    supabase.from("profiles").select("*").eq("id", user.id).single(),
+  const [{ data: profile, error: profileError }, { data: domains }] = await Promise.all([
+    supabase.from("profiles").select("*").eq("id", user.id).maybeSingle(),
     supabase.from("domains").select("*").order("name"),
   ]);
 
   if (!profile) {
-    redirect("/login");
+    return (
+      <main className="min-h-screen bg-[#FAF7F2] px-4 py-12 flex items-center justify-center">
+        <div className="w-full max-w-md rounded-2xl border border-[#E5DDD0] bg-white p-8 space-y-4">
+          <h1 className="font-serif text-2xl font-semibold text-[#1F2421]">
+            Profile setup needed
+          </h1>
+          <p className="text-sm text-[#5C645E] leading-relaxed">
+            {profileError
+              ? `Database error: ${profileError.message}`
+              : "No profile row was found for this account. Please sign out and sign up again (make sure supabase/schema.sql was run first)."}
+          </p>
+          <SignOutButton />
+        </div>
+      </main>
+    );
   }
 
   return (
