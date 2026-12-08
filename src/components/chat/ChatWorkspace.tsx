@@ -706,18 +706,19 @@ export function ChatWorkspace({
   }, [profiles, currentUser.id, dmUserSearch]);
 
   return (
-    <div className="h-[calc(100dvh-9.5rem)] md:h-[calc(100dvh-4rem)] flex rounded-2xl border border-[#E5DDD0] bg-white overflow-hidden">
+    <div className="h-[calc(100dvh-13rem)] md:h-[calc(100dvh-3rem)] flex rounded-2xl border border-[#E5DDD0] bg-white overflow-hidden shadow-[0_12px_40px_-32px_rgba(31,36,33,0.45)]">
       {/* Left Room List */}
       <aside
         className={`${
           mobileShowChat ? "hidden md:flex" : "flex"
-        } w-full md:w-72 lg:w-80 flex-col border-r border-[#E5DDD0] bg-[#FAF7F2]`}
+        } w-full md:w-64 lg:w-72 xl:w-80 shrink-0 flex-col border-r border-[#E5DDD0] bg-[#F8F7F4]`}
       >
         <div className="p-3.5 border-b border-[#E5DDD0] space-y-2.5">
           <div className="flex items-center justify-between">
-            <h1 className="font-serif text-lg font-semibold text-[#1F2421]">
-              Chats
-            </h1>
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#7B827D]">Your campus</p>
+              <h1 className="font-serif text-xl font-semibold text-[#1F2421]">Inbox</h1>
+            </div>
             <button
               type="button"
               onClick={() => setShowNewDmModal(true)}
@@ -734,7 +735,7 @@ export function ChatWorkspace({
               value={roomSearch}
               onChange={(e) => setRoomSearch(e.target.value)}
               placeholder="Filter rooms or DMs..."
-              className="w-full rounded-xl border border-[#E5DDD0] bg-white pl-8 pr-3 py-1.5 text-xs text-[#1F2421] placeholder:text-[#8A918C] focus:border-[#3B6E57] focus:outline-none"
+              className="w-full rounded-xl border border-[#E5DDD0] bg-white pl-8 pr-3 py-2 text-xs text-[#1F2421] placeholder:text-[#8A918C] focus:border-[#3B6E57] focus:outline-none"
             />
           </div>
         </div>
@@ -856,7 +857,7 @@ export function ChatWorkspace({
         {activeRoom ? (
           <>
             {/* Room Header */}
-            <header className="flex items-center justify-between gap-3 border-b border-[#E5DDD0] px-4 py-3 bg-[#FAF7F2]/60">
+            <header className="flex items-center justify-between gap-3 border-b border-[#E5DDD0] px-4 py-3.5 bg-white">
               <div className="flex items-center gap-3 min-w-0">
                 <button
                   type="button"
@@ -915,7 +916,7 @@ export function ChatWorkspace({
             </header>
 
             {/* Message Feed */}
-            <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
+            <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-5 space-y-4">
               {messages.length > 0 && <PushPromptCard variant="banner" />}
               {loadingMessages ? (
                 <p className="text-sm text-[#5C645E] py-8 text-center">
@@ -1305,6 +1306,45 @@ export function ChatWorkspace({
           </div>
         )}
       </section>
+
+      {/* Context panel: room details and useful links, shown on wide screens. */}
+      {activeRoom && (
+        <aside className="hidden xl:flex w-72 shrink-0 flex-col border-l border-[#E5DDD0] bg-[#FCFBF9]">
+          <div className="border-b border-[#E5DDD0] px-5 py-4">
+            <p className="text-sm font-semibold text-[#1F2421]">Details</p>
+            <p className="mt-0.5 text-xs text-[#7B827D]">Room information</p>
+          </div>
+          <div className="space-y-5 overflow-y-auto p-5">
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7B827D]">{activeRoom.type === "dm" ? "Direct message" : activeRoom.type === "general" ? "Campus room" : "Study domain"}</p>
+              <p className="mt-1 text-base font-semibold text-[#1F2421]">{activeRoom.type === "dm" ? activePartner?.full_name || activeRoom.name : activeRoom.name}</p>
+              {activeRoom.description && <p className="mt-2 text-sm leading-relaxed text-[#68716B]">{activeRoom.description}</p>}
+            </div>
+            {activeRoom.type === "dm" && activePartner && (
+              <div className="rounded-xl border border-[#E8E2D8] bg-white p-3">
+                <div className="flex items-center gap-2.5">
+                  <Avatar name={activePartner.full_name} src={activePartner.avatar_url} size="sm" />
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-medium text-[#1F2421]">{activePartner.full_name}</p>
+                    <p className="truncate text-xs text-[#7B827D]">{[activePartner.year_semester, activePartner.branch].filter(Boolean).join(" · ") || "Campus member"}</p>
+                  </div>
+                </div>
+                <Link href={`/people/${activePartner.id}`} className="mt-3 block rounded-lg bg-[#F4F2ED] px-3 py-2 text-center text-xs font-medium text-[#365D48] hover:bg-[#E9EFE8]">View profile</Link>
+              </div>
+            )}
+            {activeRoom.type === "domain" && activeRoom.slug && (
+              <Link href={`/materials?domain=${activeRoom.slug}`} className="flex items-center gap-3 rounded-xl border border-[#E8E2D8] bg-white p-3 text-sm font-medium text-[#365D48] hover:border-[#B8C9BB]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#EAF0E9]"><BookOpen className="h-4 w-4" /></span>
+                Browse study materials
+              </Link>
+            )}
+            <div className="border-t border-[#E8E2D8] pt-4">
+              <p className="text-xs font-semibold text-[#1F2421]">A good place to</p>
+              <p className="mt-2 text-xs leading-relaxed text-[#68716B]">Share questions, notes, and helpful resources with your campus community.</p>
+            </div>
+          </div>
+        </aside>
+      )}
 
       {/* New DM Modal */}
       {showNewDmModal && (

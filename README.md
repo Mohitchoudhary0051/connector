@@ -33,14 +33,15 @@ A private, installable web app (PWA) for engineering college friends to share st
 2. **Set up Supabase:**
    - Create a free project named `connector` at [supabase.com](https://supabase.com).
    - Open **SQL Editor → New query**, paste the entire contents of `supabase/schema.sql`, and click **Run**.
-   - *(Optional)* Under **Authentication → Providers → Email**, turn OFF **Confirm email** so friends with your invite code can join immediately.
+   - Under **Authentication → Sign In / Providers → User Signups**, turn **OFF** *"Allow new users to sign up"* so nobody can bypass the invite gate by calling Supabase Auth directly.
 
 3. **Create `.env.local`:**
    Copy `.env.example` to `.env.local` and fill in your values (never commit `.env.local`):
    ```env
    NEXT_PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
    NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-or-publishable-key
-   INVITE_CODE=CAMPUS2026
+   SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key
+   INVITE_CODE=your-secret-invite-code
    NEXT_PUBLIC_VAPID_PUBLIC_KEY=your-vapid-public-key
    VAPID_PRIVATE_KEY=your-vapid-private-key
    VAPID_SUBJECT=mailto:admin@connector.local
@@ -61,5 +62,5 @@ A private, installable web app (PWA) for engineering college friends to share st
 ## Deploying to Vercel
 
 1. Push this repository to a **private GitHub repo** (`.env.local` is already in `.gitignore`).
-2. Import the repo in [vercel.com](https://vercel.com) and add the exact same 6 environment variables from `.env.local` under **Project Settings → Environment Variables**.
+2. Import the repo in [vercel.com](https://vercel.com) and add the exact same 7 environment variables from `.env.local` under **Project Settings → Environment Variables**.
 3. Deploy, copy your live `https://your-app.vercel.app` link, and paste it into **Supabase → Authentication → URL Configuration → Site URL** (and add `https://your-app.vercel.app/**` to **Redirect URLs**).

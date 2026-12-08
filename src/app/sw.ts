@@ -1,6 +1,6 @@
 import { defaultCache } from "@serwist/turbopack/worker";
 import type { PrecacheEntry, SerwistGlobalConfig } from "serwist";
-import { NetworkFirst, Serwist, StaleWhileRevalidate } from "serwist";
+import { NetworkFirst, NetworkOnly, Serwist, StaleWhileRevalidate } from "serwist";
 
 declare global {
   interface WorkerGlobalScope extends SerwistGlobalConfig {
@@ -57,6 +57,15 @@ const serwist = new Serwist({
   runtimeCaching: [
     {
       matcher: ({ url }) =>
+        url.pathname.startsWith("/login") ||
+        url.pathname.startsWith("/signup") ||
+        url.pathname.startsWith("/onboarding") ||
+        url.pathname.startsWith("/auth/") ||
+        url.pathname.startsWith("/api/auth/"),
+      handler: new NetworkOnly(),
+    },
+    {
+      matcher: ({ url }) =>
         url.pathname.startsWith("/api/files") ||
         url.pathname.startsWith("/icons/"),
       handler: new StaleWhileRevalidate({
@@ -73,7 +82,17 @@ const serwist = new Serwist({
           url.pathname.startsWith("/profile")),
       handler: new NetworkFirst({
         cacheName: "connector-pages-v1",
-        networkTimeoutSeconds: 4,
+        networkTimeoutSeconds: 5,
+        plugins: [
+          {
+            cacheWillUpdate: async ({ response }) => {
+              if (!response || response.status !== 200 || response.redirected) {
+                return null;
+              }
+              return response;
+            },
+          },
+        ],
       }),
     },
     ...defaultCache,

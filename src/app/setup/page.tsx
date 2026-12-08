@@ -49,7 +49,8 @@ export default function SetupPage() {
             <pre className="overflow-x-auto rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] p-4 text-xs text-[#1F2421]">
 {`NEXT_PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-or-publishable-key
-INVITE_CODE=CAMPUS2026`}
+SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key
+INVITE_CODE=your-secret-invite-code`}
             </pre>
 
             <ol className="list-decimal pl-5 space-y-1.5 text-[#5C645E]">

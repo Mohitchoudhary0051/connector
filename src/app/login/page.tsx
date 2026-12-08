@@ -1,15 +1,75 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ConnectorLogo } from "@/components/ConnectorLogo";
 import { createClient } from "@/lib/supabase/client";
 
+async function savePhonePassword(
+  email: string,
+  password: string,
+  name?: string
+) {
+  try {
+    const nav = navigator as Navigator & {
+      credentials?: {
+        store?: (cred: unknown) => Promise<unknown>;
+      };
+    };
+    const PasswordCred = (
+      window as Window & {
+        PasswordCredential?: new (data: {
+          id: string;
+          password: string;
+          name?: string;
+        }) => unknown;
+      }
+    ).PasswordCredential;
+
+    if (nav.credentials?.store && PasswordCred) {
+      await nav.credentials.store(
+        new PasswordCred({
+          id: email,
+          password,
+          name: name || email,
+        })
+      );
+    }
+  } catch {
+    // Ignore if browser manages credentials via standard form autofill
+  }
+}
+
 export default function LoginPage() {
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+
+  // If the user already has a valid session on this device, skip login
+  useEffect(() => {
+    let cancelled = false;
+    async function checkExistingSession() {
+      try {
+        const supabase = createClient();
+        const {
+          data: { session },
+        } = await supabase.auth.getSession();
+        if (!cancelled && session) {
+          router.replace("/chats");
+          router.refresh();
+        }
+      } catch {
+        // ignore
+      }
+    }
+    checkExistingSession();
+    return () => {
+      cancelled = true;
+    };
+  }, [router]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -17,38 +77,28 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      const supabase = createClient();
-      const { data, error: signInError } = await supabase.auth.signInWithPassword({
-        email: email.trim().toLowerCase(),
-        password,
+      const normalizedEmail = email.trim().toLowerCase();
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: normalizedEmail,
+          password,
+        }),
       });
 
-      if (signInError) {
-        setError(signInError.message);
+      const data = await res.json();
+
+      if (!res.ok) {
+        setError(data.error || "Could not sign in right now.");
         setLoading(false);
         return;
       }
 
-      if (data.user) {
-        const { data: profile } = await supabase
-          .from("profiles")
-          .select("onboarding_completed, is_suspended")
-          .eq("id", data.user.id)
-          .maybeSingle();
+      await savePhonePassword(normalizedEmail, password, data.fullName);
 
-        if (profile?.is_suspended) {
-          await supabase.auth.signOut();
-          setError("Your account has been suspended by an admin.");
-          setLoading(false);
-          return;
-        }
-
-        if (!profile || !profile.onboarding_completed) {
-          window.location.assign("/onboarding");
-        } else {
-          window.location.assign("/chats");
-        }
-      }
+      router.replace(data.redirectTo || "/chats");
+      router.refresh();
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Could not sign in right now."
@@ -71,10 +121,15 @@ export default function LoginPage() {
           Welcome back
         </h1>
         <p className="mt-1 text-sm text-[#5C645E]">
-          Sign in to your campus study &amp; domain community.
+          Sign in once — your session stays saved on this device.
         </p>
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+        <form
+          method="post"
+          autoComplete="on"
+          onSubmit={handleSubmit}
+          className="mt-6 space-y-4"
+        >
           <div>
             <label
               htmlFor="email"
@@ -84,9 +139,11 @@ export default function LoginPage() {
             </label>
             <input
               id="email"
+              name="email"
               type="email"
               required
-              autoComplete="email"
+              autoComplete="username"
+              inputMode="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="aarav@college.edu"
@@ -103,6 +160,7 @@ export default function LoginPage() {
             </label>
             <input
               id="password"
+              name="password"
               type="password"
               required
               autoComplete="current-password"
@@ -141,4 +199,3 @@ export default function LoginPage() {
     </main>
   );
 }
-

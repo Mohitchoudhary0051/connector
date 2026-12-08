@@ -26,6 +26,21 @@ body {
   font-family: var(--font-sans);
 }
 
+/* Keep the workspace feeling like a calm, connected desktop surface. */
+::selection {
+  background: #dfe9df;
+  color: #1f2421;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a,
+  button {
+    transition-property: color, background-color, border-color, box-shadow, transform;
+    transition-duration: 160ms;
+    transition-timing-function: ease-out;
+  }
+}
+
 h1, h2, h3, .font-heading {
   font-family: var(--font-serif);
 }
