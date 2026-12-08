@@ -1,0 +1,191 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { ConnectorLogo } from "@/components/ConnectorLogo";
+
+export default function SignupPage() {
+  const router = useRouter();
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [inviteCode, setInviteCode] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [confirmMessage, setConfirmMessage] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+    setConfirmMessage(null);
+    setLoading(true);
+
+    try {
+      const res = await fetch("/api/auth/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ fullName, email, password, inviteCode }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        setError(data.error || "Could not create account.");
+        setLoading(false);
+        return;
+      }
+
+      if (data.needsEmailConfirmation) {
+        setConfirmMessage(
+          "Account created! Check your inbox for a confirmation link from Supabase, then sign in. (Owner tip: you can turn off 'Confirm email' in Supabase -> Authentication -> Providers -> Email so friends enter immediately.)"
+        );
+        setLoading(false);
+        return;
+      }
+
+      router.push("/onboarding");
+      router.refresh();
+    } catch {
+      setError("Network error while signing up. Please try again.");
+      setLoading(false);
+    }
+  }
+
+  return (
+    <main className="min-h-screen bg-[#FAF7F2] px-4 py-10 flex items-center justify-center">
+      <div className="w-full max-w-md rounded-2xl border border-[#E5DDD0] bg-white p-7 sm:p-8">
+        <Link href="/" className="inline-flex items-center gap-2.5 mb-6">
+          <ConnectorLogo size={32} />
+          <span className="font-serif text-xl font-semibold text-[#1F2421]">
+            Connector
+          </span>
+        </Link>
+
+        <h1 className="font-serif text-2xl font-semibold text-[#1F2421]">
+          Join your campus circle
+        </h1>
+        <p className="mt-1 text-sm text-[#5C645E]">
+          Enter the invite code from your friends to create your profile.
+        </p>
+
+        {confirmMessage ? (
+          <div className="mt-6 space-y-4">
+            <div className="rounded-xl border border-[#3B6E57]/30 bg-[#3B6E57]/10 p-4 text-sm text-[#244737] leading-relaxed">
+              {confirmMessage}
+            </div>
+            <Link
+              href="/login"
+              className="block w-full rounded-xl bg-[#3B6E57] px-4 py-2.5 text-center text-sm font-medium text-white hover:bg-[#2E5744] transition-colors"
+            >
+              Go to Sign in
+            </Link>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+            <div>
+              <label
+                htmlFor="inviteCode"
+                className="block text-sm font-medium text-[#1F2421] mb-1.5"
+              >
+                Invite code
+              </label>
+              <input
+                id="inviteCode"
+                type="text"
+                required
+                value={inviteCode}
+                onChange={(e) => setInviteCode(e.target.value)}
+                placeholder="e.g. CAMPUS2026"
+                className="w-full rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] px-3.5 py-2.5 text-sm font-mono tracking-wide text-[#1F2421] placeholder:text-[#8A918C] focus:border-[#3B6E57] focus:bg-white focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="fullName"
+                className="block text-sm font-medium text-[#1F2421] mb-1.5"
+              >
+                Full name
+              </label>
+              <input
+                id="fullName"
+                type="text"
+                required
+                autoComplete="name"
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                placeholder="Ananya Sharma"
+                className="w-full rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] px-3.5 py-2.5 text-sm text-[#1F2421] placeholder:text-[#8A918C] focus:border-[#3B6E57] focus:bg-white focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="email"
+                className="block text-sm font-medium text-[#1F2421] mb-1.5"
+              >
+                Email
+              </label>
+              <input
+                id="email"
+                type="email"
+                required
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="ananya@college.edu"
+                className="w-full rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] px-3.5 py-2.5 text-sm text-[#1F2421] placeholder:text-[#8A918C] focus:border-[#3B6E57] focus:bg-white focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="password"
+                className="block text-sm font-medium text-[#1F2421] mb-1.5"
+              >
+                Password
+              </label>
+              <input
+                id="password"
+                type="password"
+                required
+                minLength={6}
+                autoComplete="new-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="At least 6 characters"
+                className="w-full rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] px-3.5 py-2.5 text-sm text-[#1F2421] placeholder:text-[#8A918C] focus:border-[#3B6E57] focus:bg-white focus:outline-none"
+              />
+            </div>
+
+            {error && (
+              <div className="rounded-xl border border-[#C46345]/35 bg-[#C46345]/10 px-3.5 py-2.5 text-sm text-[#9B3D22]">
+                {error}
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full rounded-xl bg-[#3B6E57] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#2E5744] disabled:opacity-60 transition-colors cursor-pointer"
+            >
+              {loading ? "Creating account..." : "Create account"}
+            </button>
+          </form>
+        )}
+
+        <p className="mt-6 text-center text-sm text-[#5C645E]">
+          Already joined?{" "}
+          <Link
+            href="/login"
+            className="font-medium text-[#3B6E57] hover:underline"
+          >
+            Sign in
+          </Link>
+        </p>
+      </div>
+    </main>
+  );
+}
+

@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Connector
 
-## Getting Started
+A private, installable web app (PWA) for engineering college friends to share study notes, discover who is working in which domain, get guidance from seniors and peers, and chat in domain-wise rooms or 1-to-1.
 
-First, run the development server:
+## What's Inside
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Invite-code access:** Only friends with your secret `INVITE_CODE` can sign up. The very first person to sign up automatically becomes the campus **Admin**.
+- **Student Profiles & Domains:** Year/semester, branch, main engineering domain, skills, bio, *"What I can help with"*, *"What I want to learn"*, and **Open to mentoring** / **Looking for guidance** badges.
+- **Custom Domains:** Anyone can add a missing domain (case-insensitive duplicate blocking + similar-domain suggestions while typing). Every new domain automatically gets its own chat room and materials library.
+- **Find People:** Search by name or skill and filter by domain, year, branch, or mentoring status, with a direct **Message** button on every profile.
+- **Realtime Chat:** General room, domain rooms, and 1-to-1 DMs with images, files, reply-to-message, emoji reactions, timestamps, and unread indicators.
+- **Materials Library & Safety:** Upload PDFs, written notes, images, or links with topic tags, search, filter, download, and bookmark. Includes reporting and an Admin console to remove content or suspend users.
+- **Installable PWA:** Works on Android, iPhone, and desktop with offline-readable cached chats and notes, custom linked-nodes icons, and Web Push notifications.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Frontend & Server:** Next.js (App Router), React, TypeScript, Tailwind CSS
+- **Backend & Auth:** Supabase (PostgreSQL, Auth, Realtime, Storage, Row Level Security)
+- **PWA:** Serwist (`@serwist/turbopack`) + Web Push (`web-push`)
+- **Hosting:** Vercel
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Local Setup (Step by Step)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. **Set up Supabase:**
+   - Create a free project named `connector` at [supabase.com](https://supabase.com).
+   - Open **SQL Editor → New query**, paste the entire contents of `supabase/schema.sql`, and click **Run**.
+   - *(Optional)* Under **Authentication → Providers → Email**, turn OFF **Confirm email** so friends with your invite code can join immediately.
 
-## Deploy on Vercel
+3. **Create `.env.local`:**
+   Copy `.env.example` to `.env.local` and fill in your values (never commit `.env.local`):
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-or-publishable-key
+   INVITE_CODE=CAMPUS2026
+   NEXT_PUBLIC_VAPID_PUBLIC_KEY=your-vapid-public-key
+   VAPID_PRIVATE_KEY=your-vapid-private-key
+   VAPID_SUBJECT=mailto:admin@connector.local
+   ```
+   To generate new Web Push VAPID keys anytime, run:
+   ```bash
+   npx web-push generate-vapid-keys
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+4. **Run locally:**
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## Deploying to Vercel
+
+1. Push this repository to a **private GitHub repo** (`.env.local` is already in `.gitignore`).
+2. Import the repo in [vercel.com](https://vercel.com) and add the exact same 6 environment variables from `.env.local` under **Project Settings → Environment Variables**.
+3. Deploy, copy your live `https://your-app.vercel.app` link, and paste it into **Supabase → Authentication → URL Configuration → Site URL** (and add `https://your-app.vercel.app/**` to **Redirect URLs**).
